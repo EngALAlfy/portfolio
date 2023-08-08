@@ -6,7 +6,10 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ErrorResource extends JsonResource
 {
-    public $with = ['success' => false];
+
+
+   public $with = ['success' => false];
+
     /**
      * Transform the resource into an array.
      *

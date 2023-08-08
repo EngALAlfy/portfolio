@@ -2,13 +2,11 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use phpDocumentor\Reflection\Types\Boolean;
 
 class User extends Authenticatable
 {
@@ -22,8 +20,8 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'photo',
         'password',
-        'api_token',
     ];
 
     /**
@@ -45,7 +43,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-
     public function attachRole($role)
     {
         if($this->checkRole($role)){
@@ -64,9 +61,9 @@ class User extends Authenticatable
         $this->roles()->attach([$roleModel->id]);
     }
 
-    public function attachRoles(...$roles)
+    public function attachRoles(Array $roles)
     {
-        foreach ($roles as $key => $role) {
+        foreach ($roles as $role) {
             if($this->checkRole($role)){
                 return;
             }
@@ -78,7 +75,6 @@ class User extends Authenticatable
                 $roleModel->name = $role;
                 $roleModel->save();
             }
-
 
             $this->roles()->attach([$roleModel->id]);
         }
@@ -118,13 +114,4 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class);
     }
 
-    public function whereRole($role)
-    {
-        return $this->whereRelation('roles' , 'name' , $role);
-    }
-
-
-    function getCreatedAtAttribute($date){
-        return Carbon::createFromTimeString($date)->format('Y-m-d');
-    }
 }

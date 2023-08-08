@@ -1,73 +1,117 @@
-@extends('layouts.admin')
+@extends('layout.panel')
+
 @section('title')
-اضافة مستخدم | مصنع رخام 7
+    @lang('all.add') @lang('all.users')
 @endsection
 
-@section('pagetitle')
-    اضافة مستخدم
+@section('page_title')
+    @lang('all.add') @lang('all.users')
 @endsection
 
-@section('pageroutes')
+@push('breadcrumb')
+    <li class="breadcrumb-item"><a href="{{ route('admin.users.index') }}">@lang('all.users')</a></li>
+@endpush
 
-<li class="breadcrumb-item"><a href="{{route('users.all')}}">المستخدمين</a></li>
+@section('breadcrumb_title')
+    @lang('all.add') @lang('all.users')
 @endsection
 
-    @section('content')
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                     <!-- general form elements -->
-            <div class="card card-primary">
-                <div class="card-header">
-                  <h3 class="card-title">اضافة مستخدم جديد</h3>
-                </div>
-                <!-- /.card-header -->
-                <!-- form start -->
-                <form method="POST" enctype="application/x-www-form-urlencoded" action="{{ route('users.store') }}">
+@section('content')
+    <div class="container-fluid">
+        @include('includes.status')
+        <div class="row">
+            <div class="col-12">
+                <form action="{{ route('admin.users.store') }}" method="post">
                     @csrf
-                  <div class="card-body">
+                    @method('post')
 
-                    <div class="form-group">
-                        <label for="name">الاسم </label>
-                        <input type="text" required class="form-control" id="name" name="name" placeholder="">
-                      </div>
+                    <div class="card">
+                        <div class="card-body  pb-0">
+                            <div class="form-group">
+                                <label for="name">@lang('all.name')</label>
+                                <input type="text" placeholder="@lang('all.name')" id="name" name="name"
+                                    class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}">
+                                @error('name')
+                                    <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label for="email">@lang('all.email')</label>
+                                <input type="text" placeholder="@lang('all.email')" id="email" name="email"
+                                    class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}">
+                                <small class="text-muted ">@lang('all.default_password', ['password' => \App\Http\Helpers\Constants::$default_password])</small>
 
+                                @error('email')
+                                    <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
 
-                    <div class="form-group">
-                        <label for="email">البريد \ دخول </label>
-                        <input type="text" required class="form-control" id="email" name="email" placeholder="">
-                      </div>
+                        </div>
 
-
-
-                    <div class="form-group">
-                        <label for="password">الباسوورد</label>
-                        <input type="password" required class="form-control" id="password" name="password" placeholder="">
-                      </div>
-
-                    <div class="form-group">
-                        <label for="role">الصلاحية</label>
-                        <select required class="form-control" name="role" id="role">
-                            <option value="user" >عادي</option>
-                            <option value="shipper" >تحميلات</option>
-                            <option value="admin" >مدير</option>
-                            <option value="full_admin" >مدير كامل</option>
-                        </select>
                     </div>
 
+                    {{-- <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">
+                                @lang('all.roles')
+                            </h5>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <select id="roles_duallistbox" name="roles[]" class="duallistbox" multiple="multiple">
+                                            @foreach ($roles as $role)
+                                                <option value="{{$role->id}}">{{__('roles.'.$role->name)}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <!-- /.form-group -->
+                                </div>
+                            </div>
+                        </div>
+                    </div> --}}
 
-                  </div>
 
-                  <!-- /.card-body -->
+                    <div class="modal-footer pt-0 m-b-20">
+                        <button type="submit" class="btn btn-success btn-block">
+                            @lang('all.save')
+                        </button>
+                    </div>
 
-                  <div class="card-footer">
-                    <button type="submit" class="btn btn-primary">حفظ</button>
-                  </div>
                 </form>
-              </div>
-              <!-- /.card -->
-                </div>
             </div>
         </div>
-    @endsection
+    </div>
+@endsection
+{{--
+@push('styles')
+    <!-- Bootstrap4 Duallistbox -->
+    <link rel="stylesheet"
+        href="{{ asset('assets/adminLTE/plugins/bootstrap4-duallistbox/bootstrap-duallistbox.min.css') }}">
+@endpush
 
+@push('scripts')
+    <!-- Bootstrap4 Duallistbox -->
+    <script src="{{ asset('assets/adminLTE/plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js') }}">
+    </script>
+
+    <script>
+        //Bootstrap Duallistbox
+        $('#roles_duallistbox').bootstrapDualListbox(
+            {
+                moveAllLabel:"@lang('all.move_all')",
+                removeAllLabel:"@lang('all.remove_all')",
+                selectedListLabel:"@lang('all.selected_roles')",
+                nonSelectedListLabel:"@lang('all.non_selected_roles')",
+                filterPlaceHolder:"@lang('all.search')",
+                infoText:false,
+            }
+        );
+    </script>
+@endpush --}}

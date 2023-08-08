@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Page;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StorePageRequest extends FormRequest
@@ -14,7 +13,7 @@ class StorePageRequest extends FormRequest
      */
     public function authorize()
     {
-        return $this->user()->can('create' , Page::class);
+        return true;
     }
 
     /**
@@ -25,9 +24,8 @@ class StorePageRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|min:2|max:50',
-            'title' => 'required|min:2|max:50',
-            'content' => 'required|min:200',
+            'name' => 'required|unique:pages,name|max:50|min:2',
+            'content' => 'required|min:100',
         ];
     }
 }

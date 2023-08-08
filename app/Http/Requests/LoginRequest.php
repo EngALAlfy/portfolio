@@ -2,8 +2,9 @@
 
 namespace App\Http\Requests;
 
-use App\Http\Requests\CustomRequest;
-class LoginRequest extends CustomRequest
+use Illuminate\Foundation\Http\FormRequest;
+
+class LoginRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -15,20 +16,16 @@ class LoginRequest extends CustomRequest
         return true;
     }
 
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
     public function rules()
     {
         return [
-            'email' => ['required'],
-            'password' => ['required'],
-        ];
-    }
-
-
-    public function messages()
-    {
-        return [
-            'email.required' => 'ادخل البريد',
-            'password.required' => 'ادخل كلمة السر',
+            'email' => 'required|min:3|max:100',
+            'password' => 'required|min:4|max:100',
         ];
     }
 }
