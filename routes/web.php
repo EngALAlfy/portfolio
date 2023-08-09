@@ -85,19 +85,12 @@ Route::group(
         'middleware' => [
             // localization middlewares
             'localeSessionRedirect', 'localizationRedirect', 'localeViewPath',
-            // install check
-            // 'installed',
-            // licensed check
-            //    'licensed',
             // share settings values middleware
             'settings',
 
         ]
     ],
     function () {
-
-        Route::post("/orders", [OrderController::class , "store"])->name('orders.store');
-        Route::get("/orders/{order}/details", [OrderController::class , "details"])->name('orders.details');
 
         Route::get("/pages/{page}/plain", [PageController::class , "show"])->name('pages.show');
 
@@ -106,24 +99,10 @@ Route::group(
         Route::get('demo-login', [AuthController::class, 'demoLogin'])->name('demoLogin')->middleware('guest');
         Route::get('logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-        Route::as('website.')->group(function () {
-            Route::get('/home', [HomeController::class, 'websiteHome'])->name('home');
-            Route::redirect('/', "/home");
-
-            Route::get('/pages/{page}', [PageController::class, 'websiteShow'])->name('pages.show');
-
-            Route::get('/products', [ProductController::class, 'websiteIndex'])->name('products.index');
-
-            Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
-            Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
-        });
-
         Route::prefix('admin')->as('admin.')->middleware('auth')->group(function () {
 
             Route::get('/home', [HomeController::class, 'index'])->name('home');
             Route::get('/', [HomeController::class, 'index']);
-            Route::get('/search', [HomeController::class, 'search'])->name('search');
-
 
             // profile
             Route::get('profile', [ProfileController::class, 'index'])->name('profile');
@@ -138,12 +117,6 @@ Route::group(
 
             // resources
             Route::resource('users', UserController::class);
-            Route::put('users/{user}/update/roles', [UserController::class, 'updateRoles'])->name('users.update-roles');
-
-            Route::resource('categories', CategoryController::class)->only(['index', 'show']);
-            Route::resource('sub-categories', SubCategoryController::class)->only(['index', 'show']);
-            Route::resource('orders', OrderController::class)->only(['index']);
-            Route::resource('products', ProductController::class)->only(['index', 'show']);
             Route::resource('pages', PageController::class)->only(['index', 'create', 'store']);
         });
     }

@@ -24,12 +24,8 @@ class DatabaseSeeder extends Seeder
         // disable database events to free up memory
         DB::setEventDispatcher(new Dispatcher());
 
-        $this->call(RoleSeeder::class);
         $this->call(UserSeeder::class);
         $this->call(SettingSeeder::class);
-        $this->call(CategorySeeder::class);
-        $this->call(SubCategorySeeder::class);
-        $this->call(ProductSeeder::class);
         $this->call(PageSeeder::class);
     }
 }
