@@ -64,20 +64,11 @@ return [
     "hour" => "Hour",
     "month" => "Month",
     "year" => "Year",
-    "license" => "License",
-    "serial_code" => "Serial code",
-    "code" => "Code",
-    "key" => "Key",
     "submit" => "Submit",
     "reset" => "Reset",
     "days" => "Days",
-    "days_of_license" => "Days of license",
-    "license_done_successfully" => "License done successfully",
     "get" => "Get",
-    "end_license_date" => "End license date",
-    "start_license_date" => "Start license date",
     "unlimited" => "Unlimited",
-    "install" => "Install",
     "font" => "Font",
     "notification_sound" => "Notification sound",
     "font_num_0" => "Font num 0",
@@ -86,13 +77,6 @@ return [
     "font_num_3" => "Font num 3",
     "font_num_4" => "Font num 4",
     "font_num_5" => "Font num 5",
-    "no_sound" => "No sound",
-    "notification_sound_num_1" => "Notification sound num 1",
-    "notification_sound_num_2" => "Notification sound num 2",
-    "notification_sound_num_3" => "Notification sound num 3",
-    "notification_sound_num_4" => "Notification sound num 4",
-    "notification_sound_num_5" => "Notification sound num 5",
-    "roles" => "Roles",
     "more" => "More",
     "change_password" => "Change password",
     "old_password" => "Old password",
@@ -126,23 +110,18 @@ return [
     "color" => "Color",
     "font_size" => "Font size",
 
-    "category" => "Category",
-    "sub_category" => "Sub Category",
-    "product" => "Product",
-    "order" => "Order",
     "page" => "Page",
+    "project" => "Project",
+    "skill" => "Skill",
 
-    "categories" => "Categories",
-    "sub_categories" => "Sub Categories",
-    "orders" => "Orders",
-    "products" => "Products",
     "pages" => "Pages",
+    "projects" => "Projects",
+    "skills" => "Skills",
 
-    "categories_count" => "Categories count",
-    "sub_categories_count" => "Sub Categories count",
-    "products_count" => "Products count",
-    "orders_count" => "orders count",
+    "projects_count" => "Projects count",
     "pages_count" => "Pages count",
+    "skills_count" => "Skills count",
+    "contacts_count" => "Contacts count",
 
     "photo_allow_mimes" => "Photo allow mimes jpg , png",
     "photo_allow_size" => "Photo allow size 300 KB",
@@ -175,36 +154,7 @@ return [
     "contact_us" => "Contact us",
     "contacts" => "Contacts",
     "are_you_sure_to_delete_all" => "Are you sure to delete all data?",
-    "order_details_text" => "*New Order* 📢📢📢
-    _new order from your website_
 
-    *# Order details*
-
-    *Client name* : :client_name
-    *Client email* : :client_email
-    *Client phone* : :client_phone
-
-    *Product name* : :product_name
-    *Product ID* : :product_id
-    *Order ID* : :order_id
-
-    *Message* :
-    :message
-    -------------------------------------------------------
-    [Order Link]
-    :order_url",
-
-    "new_order" => "New Order",
-    "new_order_desc" => "New order from you store",
-    "view_order" => "View order",
     "thanks" => "Thanks",
-    "client_name" => "Client name",
-    "client_phone" => "Client phone",
-    "client_email" => "Client email",
-    "product_name" => "Product name",
-    "product_id" => "Product ID",
-    "order_id" => "Order ID",
-    "order_details" => "Order Details",
-
     "" => "",
 ];

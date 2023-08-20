@@ -2,10 +2,31 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Traits\HasImageTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class Project extends Model
 {
-    use HasFactory;
+    use HasImageTrait;
+
+    protected $fillable = [
+        "name",
+        "slug",
+        "image",
+        "description",
+        "is_private",
+        "github_url",
+        "demo_url",
+    ];
+
+    protected $casts = [
+        "is_private" => "boolean",
+    ];
+
+
+    protected $appends = [
+        'imageName',
+        'imageUrl',
+        'imageHtml',
+    ];
 }

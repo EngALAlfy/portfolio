@@ -7,16 +7,16 @@ use App\Models\Contact;
 use App\Models\Order;
 use App\Models\Page;
 use App\Models\Product;
+use App\Models\Project;
+use App\Models\Skill;
 use App\Models\SubCategory;
 use Illuminate\View\Component;
 
 class MainSidebar extends Component
 {
 
-    public $categories_count;
-    public $sub_categories_count;
-    public $orders_count;
-    public $products_count;
+    public $projects_count;
+    public $skills_count;
     public $pages_count;
     public $contacts_count;
 
@@ -27,10 +27,8 @@ class MainSidebar extends Component
      */
     public function __construct()
     {
-        $this->categories_count = Category::count();
-        $this->sub_categories_count = SubCategory::count();
-        $this->orders_count = Order::count();
-        $this->products_count = Product::count();
+        $this->projects_count = Project::count();
+        $this->skills_count = Skill::count();
         $this->pages_count = Page::count();
         $this->contacts_count = Contact::count();
 

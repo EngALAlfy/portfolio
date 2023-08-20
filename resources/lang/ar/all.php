@@ -65,35 +65,18 @@ return [
     "month" => "شهر",
     "year" => "سنه",
     "price" => "السعر",
-    "license" => "الرخصة",
-    "serial_code" => "سريال التفعيل",
-    "code" => "كود طلب التفعيل",
-    "key" => "مفتاح التنصيب",
     "submit" => "ارسال",
     "reset" => "اعادة تعيين",
     "days" => "ايام",
-    "days_of_license" => "مدة الرخصة بالايام",
-    "license_done_successfully" => "تم تفعيل ترخيصك بنجاح",
     "get" => "الحصول علي",
-    "end_license_date" => "نهاية الرخصة",
-    "start_license_date" => "بداية الرخصة",
     "unlimited" => "غير محدود",
-    "install" => "تنصيب النظام",
     "font" => "الخط",
-    "notification_sound" => "صوت الاشعار",
     "font_num_0" => "الخط الافتراضي",
     "font_num_1" => "خط رقم 1",
     "font_num_2" => "خط رقم 2",
     "font_num_3" => "خط رقم 3",
     "font_num_4" => "خط رقم 4",
     "font_num_5" => "خط رقم 5",
-    "no_sound" => "بدون صوت",
-    "notification_sound_num_1" => "صوت رقم 1",
-    "notification_sound_num_2" => "صوت رقم 2",
-    "notification_sound_num_3" => "صوت رقم 3",
-    "notification_sound_num_4" => "صوت رقم 4",
-    "notification_sound_num_5" => "صوت رقم 5",
-    "roles" => "الصلاحيات",
     "more" => "المزيد",
     "change_password" => "تغيير كلمة السر",
     "old_password" => "كلمة السر القديمة",
@@ -107,8 +90,6 @@ return [
     "default_password" => "الباسوورد الافتراضي هو :password",
     "move_all" => "اضافة الكل",
     "remove_all" => "حذف الكل",
-    "non_selected_roles" => "الصلاحيات غير مفعله",
-    "selected_roles" => "الصلاحيات المفعله",
     "create" => "انشاء",
     "no_demo_user" => "لا يوجد مستخدم للديمو",
     "demo_sign_in" => "تجربة الديمو",
@@ -126,23 +107,18 @@ return [
     "color" => "اللون",
     "font_size" => "حجم الخط",
 
-    "category" => "قسم",
-    "sub_category" => "قسم فرعي",
-    "order" => "طلب",
-    "product" => "منتج",
     "page" => "صفحة",
+    "project" => "مشروع",
+    "skill" => "مهارة",
 
-    "categories" => "الاقسام",
-    "sub_categories" => "الاقسام الفرعية",
-    "orders" => "الطلبات",
-    "products" => "المنتجات",
     "pages" => "الصفحات",
+    "projects" => "المشاريع",
+    "skills" => "المهارات",
 
-    "categories_count" => "عدد الاقسام",
-    "sub_categories_count" => "عدد الاقسام الفرعية",
-    "orders_count" => "عدد الطلبات",
-    "products_count" => "عدد المنتجات",
-    "posts_count" => "عدد المنشورات",
+    "projects_count" => "عدد الصفحات",
+    "skills_count" => "عدد الصفحات",
+    "contacts_count" => "عدد الصفحات",
+    "pages_count" => "عدد الصفحات",
 
     "photo_allow_mimes" => "الامتداد المسموح jpg , png",
     "photo_allow_size" => "الحجم المسموح 300 كيلو بايت",
@@ -175,36 +151,6 @@ return [
     "contact_us" => "تواصل معنا",
     "contacts" => "رسائل التواصل",
     "are_you_sure_to_delete_all" => "هل انت متأكد من حذف الكل ؟ سيتم حذف جميع البيانات دون رجوع.",
-    "order_details_text" => "*طلب جديد* 📢📢📢
-    _طلب جديد من موقعك_
-
-    *# تفاصيل الطلب*
-
-    *اسم العميل* : :client_name
-    *بريد العميل* : :client_email
-    *رقم العميل* : :client_phone
-
-    *اسم المنتج* : :product_name
-    *رقم المنتج* : :product_id
-    *رقم الطلب* : :order_id
-
-    *الرسالة* :
-    :message
-    -------------------------------------------------------
-    [رابط الطلب]
-    :order_url",
-
-    "new_order" => "طلب جديد",
-    "new_order_desc" => "طلب جديد من متجرك ",
-    "view_order" => "عرض الطلب",
-    "thanks" => "مع الشكر",
-    "client_name" => "اسم العميل",
-    "client_phone" => "رقم العميل",
-    "client_email" => "بريد العميل",
-    "product_name" => "اسم المنتج",
-    "product_id" => "رقم المنتج",
-    "order_id" => "رقم الطلب",
-    "order_details" => "تفاصيل الطلب",
     "" => "",
 
 ];

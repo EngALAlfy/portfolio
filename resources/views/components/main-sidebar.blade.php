@@ -2,8 +2,9 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="/" class="brand-link text-center">
-        <img src="{{ asset('assets/img/logo.png') }}" alt="{{ __('website.name') }}"
-            class="brand-image float-none" style="opacity: .8">
+        <img src="{{ asset('assets/img/logo.png') }}" alt="{{ config('app.name') }}"
+            class="brand-image" style="opacity: .8">
+        <span class="brand-text font-weight-light">{{ config('app.name') }}</span>
     </a>
 
     <!-- Sidebar -->
@@ -36,49 +37,36 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('admin.categories.index') }}" @class([
+                    <a href="{{ route('admin.info.index') }}" @class([
                         'nav-link',
-                        'active' => Route::currentRouteName() == 'admin.categories.index',
+                        'active' => Route::currentRouteName() == 'admin.info.index',
                     ])>
                         <i class="nav-icon fa fa-list-alt"></i>
-                        <p>@lang('all.categories')
-                            <span class="right badge badge-danger">{{ $categories_count }}</span>
+                        <p>@lang('all.info')
                         </p>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('admin.sub-categories.index') }}" @class([
+                    <a href="{{ route('admin.projects.index') }}" @class([
                         'nav-link',
-                        'active' => Route::currentRouteName() == 'admin.sub-categories.index',
+                        'active' => Route::currentRouteName() == 'admin.projects.index',
+                    ])>
+                        <i class="nav-icon fa fa-list-alt"></i>
+                        <p>@lang('all.projects')
+                            <span class="right badge badge-danger">{{ $projects_count }}</span>
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('admin.skills.index') }}" @class([
+                        'nav-link',
+                        'active' => Route::currentRouteName() == 'admin.skills.index',
                     ])>
                         <i class="nav-icon fa fa-list"></i>
-                        <p class="text">@lang('all.sub_categories')
-                            <span class="right badge badge-success">{{ $sub_categories_count }}</span>
-                        </p>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('admin.products.index') }}" @class([
-                        'nav-link',
-                        'active' => Route::currentRouteName() == 'admin.products.index',
-                    ])>
-                        <i class="nav-icon fa fa-box-open"></i>
-                        <p class="text">@lang('all.products')
-                            <span class="right badge badge-warning">{{ $products_count }}</span>
-                        </p>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('admin.orders.index') }}" @class([
-                        'nav-link',
-                        'active' => Route::currentRouteName() == 'admin.orders.index',
-                    ])>
-                        <i class="nav-icon fa fa-paper-plane"></i>
-                        <p class="text">@lang('all.orders')
-                            <span class="right badge badge-info">{{ $orders_count }}</span>
+                        <p class="text">@lang('all.skills')
+                            <span class="right badge badge-success">{{ $skills_count }}</span>
                         </p>
                     </a>
                 </li>

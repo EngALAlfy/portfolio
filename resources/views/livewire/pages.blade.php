@@ -34,10 +34,13 @@
                             <th style="width: 10%">
                                 #
                             </th>
-                            <th style="width: 50%">
+                            <th style="width: 30%">
                                 @lang('all.name')
                             </th>
-                            <th style="width: 40%">
+                            <th style="width: 30%">
+                                @lang('all.url')
+                            </th>
+                            <th style="width: 30%">
                                 @lang('all.actions')
                             </th>
                         </tr>
@@ -51,7 +54,13 @@
 
                                 <td>
                                     <a href="{{ route('pages.show', $page) }}">
-                                        {{ $page->name }}
+                                        {{ $page->title }}
+                                    </a>
+                                </td>
+
+                                <td>
+                                    <a href="{{ route('pages.show', $page) }}">
+                                        {{ $page->slug }}
                                     </a>
                                 </td>
 

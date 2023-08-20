@@ -48,7 +48,7 @@ class Pages extends Component
 
     public function render()
     {
-        $pages = Page::where('name', 'LIKE', '%' . $this->search . '%')->orderBy($this->orderBy, $this->order)->paginate($this->perPage);
+        $pages = Page::where('title', 'LIKE', '%' . $this->search . '%')->orderBy($this->orderBy, $this->order)->paginate($this->perPage);
         return view('livewire.pages', compact('pages'));
     }
 

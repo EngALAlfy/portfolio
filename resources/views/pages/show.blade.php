@@ -1,7 +1,7 @@
 @extends('layout.blank')
 
 @section('title')
-    {{ $page->name }}
+    {{ $page->title }}
 @endsection
 
 @section('content')
@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-12 text-center">
                 <h1>
-                    {{ ucfirst($page->name) }}
+                    {{ ucfirst($page->title) }}
                 </h1>
             </div>
             <div class="col-12">

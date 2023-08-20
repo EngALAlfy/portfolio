@@ -24,12 +24,6 @@ class PageController extends Controller
         return view('pages.show', compact('page'));
     }
 
-    public function websiteShow(Page $page)
-    {
-        //
-        return view('website.pages.show', compact('page'));
-    }
-
     public function create()
     {
         return view('pages.create');

@@ -18,6 +18,7 @@ class CreateProjectsTable extends Migration
             $table->string("name");
             $table->string("slug")->index()->unique();
             $table->string("description" , 600);
+            $table->string("image");
             $table->string("demo_url");
             $table->string("github_url");
             $table->boolean("is_private");

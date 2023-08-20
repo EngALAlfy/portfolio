@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') | {{ __('website.name') }}</title>
+    <title>@yield('title') | {{ config('app.name') }}</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/icon.ico') }}">
 
     <link rel="stylesheet" href="{{ asset('assets/adminLTE/plugins/flag-icon-css/css/flag-icon.css') }}">

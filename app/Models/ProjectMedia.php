@@ -7,5 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProjectMedia extends Model
 {
-    use HasFactory;
+
+    protected $fillable = [
+        "file",
+        "project_id",
+    ];
 }

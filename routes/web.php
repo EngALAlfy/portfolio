@@ -5,13 +5,16 @@ use App\Http\Controllers\BackupController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InfoController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PriceController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SkillController;
 use App\Http\Controllers\StateController;
 use App\Http\Controllers\SubCategoryController;
 use App\Http\Controllers\UserController;
@@ -92,7 +95,7 @@ Route::group(
     ],
     function () {
 
-        Route::get("/pages/{page}/plain", [PageController::class , "show"])->name('pages.show');
+        Route::get("/pages/{page}/plain", [PageController::class, "show"])->name('pages.show');
 
         Route::view('login', 'auth.login-v2')->name('login')->middleware('guest');
         Route::post('login', [AuthController::class, 'login'])->name('login')->middleware('guest');
@@ -116,6 +119,9 @@ Route::group(
             Route::delete('/contacts/all', [ContactController::class, 'destroyAll'])->name('contacts.destroyAll');
 
             // resources
+            Route::resource('projects', ProjectController::class)->only(['index', 'show', 'destroy']);
+            Route::resource('info', InfoController::class)->only(['index']);
+            Route::resource('skills', SkillController::class)->only(['index']);
             Route::resource('users', UserController::class);
             Route::resource('pages', PageController::class)->only(['index', 'create', 'store']);
         });

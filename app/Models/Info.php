@@ -7,5 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Info extends Model
 {
-    use HasFactory;
+    protected $primaryKey = 'key';
+
+    protected $fillable = [
+        'key',
+        'value',
+    ];
 }

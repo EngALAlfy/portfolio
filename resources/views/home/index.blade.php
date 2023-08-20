@@ -22,9 +22,9 @@
                         ></i></span>
 
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang("all.categories_count")</span>
+                    <span class="info-box-text">@lang("all.projects_count")</span>
                     <span class="info-box-number">
-                        {{ $categories_count }}
+                        {{ $projects_count }}
                     </span>
                 </div>
                 <!-- /.info-box-content -->
@@ -38,8 +38,8 @@
                     ></i></span>
 
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang("all.sub_categories_count")</span>
-                    <span class="info-box-number">{{ $sub_categories_count }}</span>
+                    <span class="info-box-text">@lang("all.skills_count")</span>
+                    <span class="info-box-number">{{ $skills_count }}</span>
                 </div>
                 <!-- /.info-box-content -->
             </div>
@@ -52,8 +52,8 @@
                     ></i></span>
 
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang("all.products_count")</span>
-                    <span class="info-box-number">{{ $products_count }}</span>
+                    <span class="info-box-text">@lang("all.contacts_count")</span>
+                    <span class="info-box-number">{{ $contacts_count }}</span>
                 </div>
                 <!-- /.info-box-content -->
             </div>
@@ -61,22 +61,6 @@
         </div>
         <!-- /.col -->
 
-        <!-- fix for small devices only -->
-        <div class="clearfix hidden-md-up"></div>
-
-        <div class="col-12 col-sm-6 col-md-6">
-            <div class="info-box mb-3">
-                <span class="info-box-icon bg-danger elevation-1"><i class="fa fa-paper-plane"
-                    ></i></span>
-
-                <div class="info-box-content">
-                    <span class="info-box-text">@lang("all.orders_count")</span>
-                    <span class="info-box-number">{{ $orders_count }}</span>
-                </div>
-                <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-        </div>
         <!-- /.col -->
 
     </div>
