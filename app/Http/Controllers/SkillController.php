@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ProjectResource;
+use App\Http\Resources\SkillResource;
+use App\Models\Project;
 use App\Models\Skill;
-use App\Http\Requests\StoreSkillRequest;
-use App\Http\Requests\UpdateSkillRequest;
-use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class SkillController extends Controller
 {
@@ -19,6 +19,17 @@ class SkillController extends Controller
     public function index()
     {
         return view("skills.index");
+    }
+
+
+    /**
+     * Get data as json for api
+     * @return AnonymousResourceCollection
+     */
+    public function ajax()
+    {
+        $skills = Skill::latest()->get();
+        return SkillResource::collection($skills);
     }
 
 }

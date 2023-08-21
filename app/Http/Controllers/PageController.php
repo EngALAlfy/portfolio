@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\PageResource;
 use App\Models\Page;
 use App\Http\Requests\StorePageRequest;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class PageController extends Controller
 {
@@ -18,6 +20,15 @@ class PageController extends Controller
         return view('pages.index');
     }
 
+    /**
+     * Get data as json for api
+     * @return AnonymousResourceCollection
+     */
+    public function ajax()
+    {
+        $pages = Page::latest()->select("id" , "slug" ,"title" ,"created_at")->get();
+        return PageResource::collection($pages);
+    }
     public function show(Page $page)
     {
         //

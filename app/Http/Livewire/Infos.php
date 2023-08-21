@@ -42,7 +42,7 @@ class Infos extends Component
     public function render()
     {
         return view('livewire.infos', [
-            'other_infos' => Info::whereNotIn("key", self::INFOS)->where('key', 'like', '%' . $this->search . '%')->orderBy($this->orderBy, $this->order)->paginate($this->perPage)
+            'infos' => Info::whereNotIn("key", self::INFOS)->where('key', 'like', '%' . $this->search . '%')->orderBy($this->orderBy, $this->order)->paginate($this->perPage)
         ]);
     }
 
@@ -53,9 +53,9 @@ class Infos extends Component
 
     function delete()
     {
-        $skill = Skill::find($this->deleteId);
+        $info = Info::find($this->deleteId);
 
-        $skill->delete();
+        $info->delete();
 
         $this->success();
 

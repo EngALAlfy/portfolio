@@ -9,8 +9,13 @@ class Info extends Model
 {
     protected $primaryKey = 'key';
 
+    protected $table = "infos";
     protected $fillable = [
         'key',
         'value',
+    ];
+
+    protected $casts = [
+        "key" => "string"
     ];
 }

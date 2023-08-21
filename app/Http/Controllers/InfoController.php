@@ -2,84 +2,32 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\InfoResource;
 use App\Models\Info;
-use Illuminate\Http\Request;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class InfoController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Application|Factory|View
      */
     public function index()
     {
-        //
+        return view("info.index");
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
+     * Get data as json for api
+     * @return AnonymousResourceCollection
      */
-    public function create()
+    public function ajax()
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Info  $info
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Info $info)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Info  $info
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Info $info)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Info  $info
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Info $info)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Info  $info
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Info $info)
-    {
-        //
+        $info = Info::latest()->get();
+        return InfoResource::collection($info);
     }
 }

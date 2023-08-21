@@ -1,7 +1,9 @@
 <?php
 
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\OrderController;
+use App\Http\Controllers\InfoController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,3 +17,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/projects', [ProjectController::class, "ajax"]);
+Route::get('/info', [InfoController::class, "ajax"]);
+Route::get('/skills', [SkillController::class, "ajax"]);
+Route::get('/pages', [PageController::class, "ajax"]);
