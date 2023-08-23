@@ -38,7 +38,6 @@ class CreateProject extends Component
 
         $data = $this->validate();
 
-        dd($data , $this->all() , $this->is_private);
         if (isset($data['image'])){
             $data['image'] = upload_image($data['image']);
         }

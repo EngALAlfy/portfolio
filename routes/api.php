@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/projects', [ProjectController::class, "ajax"]);
-Route::get('/projects/{project}', [ProjectController::class, "ajaxShow"]);
+Route::get('/projects/{project:slug}', [ProjectController::class, "ajaxShow"]);
 Route::get('/info', [InfoController::class, "ajax"]);
 Route::get('/skills', [SkillController::class, "ajax"]);
 Route::get('/pages', [PageController::class, "ajax"]);

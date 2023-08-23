@@ -159,5 +159,7 @@ return [
     "demo_url" => "Demo link",
     "github_url" => "Github link",
     "percent" => "Percent",
+    "private" => "Private",
+    "public" => "Public",
     "" => "",
 ];
