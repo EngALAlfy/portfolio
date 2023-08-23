@@ -156,5 +156,8 @@ return [
     "are_you_sure_to_delete_all" => "Are you sure to delete all data?",
 
     "thanks" => "Thanks",
+    "demo_url" => "Demo link",
+    "github_url" => "Github link",
+    "percent" => "Percent",
     "" => "",
 ];
