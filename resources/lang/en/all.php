@@ -12,6 +12,7 @@ return [
     "settings" => "Settings",
     "users" => "Users",
     "home" => "Home",
+    "details" => "Details",
     "deleteAll" => "Delete All",
     "add" => "Add",
     "name" => "Name",

@@ -62,10 +62,12 @@ class ProjectController extends Controller
      * Remove the specified resource from storage.
      *
      * @param Project $project
-     * @return Response
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroy(Project $project)
     {
-        //
+        $project->delete();
+        $this->success("all.done_successfully");
+        return redirect()->route('admin.projects.index');
     }
 }

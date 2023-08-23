@@ -13,6 +13,7 @@ return [
     "users" => "المستخدمين",
     "home" => "الرئيسية",
     "add" => "اضافة",
+    "details" => "تفاصيل",
     "name" => "الاسم",
     "price_with_currency" => ":price ج.م",
     "delete" => "حذف",

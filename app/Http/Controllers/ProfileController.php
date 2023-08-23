@@ -64,12 +64,6 @@ class ProfileController extends Controller
 
     public function destroy()
     {
-        // if (Auth::user()->email == "admin") {
-        //     $this->error("all.cannot_delete_the_main_admin");
-        //     return back();
-        // }
-
-
         User::find(Auth::id())->delete();
         $this->success("all.account_deleted_successfully");
         return redirect()->route('logout');
