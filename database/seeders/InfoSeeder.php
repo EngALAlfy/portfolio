@@ -1,0 +1,68 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Info;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+class InfoSeeder extends Seeder
+{
+    public function run()
+    {
+        Schema::disableForeignKeyConstraints();
+        DB::table('infos')->truncate();
+        Schema::enableForeignKeyConstraints();
+        $data = [
+            [
+                'key' => 'contact_message',
+                'value' => "I'm excited to hear from you. Whether you have a project in mind, want to collaborate, or just want to say hi, feel free to reach out. I'm always open to new opportunities and conversations. Let's make something great together!",
+            ],
+            [
+                'key' => 'linkedin',
+                'value' => 'https://www.linkedin.com/in/islam-hassan-alalfy-2b2234167',
+            ],
+            [
+                'key' => 'github',
+                'value' => 'https://github.com/EngALAlfy',
+            ],
+            [
+                'key' => 'discord',
+                'value' => '_alalfy',
+            ],
+            [
+                'key' => 'about',
+                'value' => 'Experienced PHP, Laravel, Flutter, Node.js, Python, JS, and front-end developer. Passionate about solving complex problems, building applications, and staying updated with the latest tech.',
+            ],
+            [
+                'key' => 'address',
+                'value' => 'Cairo Egypt',
+            ],
+            [
+                'key' => 'phone',
+                'value' => '01098559403',
+            ],
+            [
+                'key' => 'email',
+                'value' => 'alalfy@mail.com',
+            ],
+            [
+                'key' => 'name',
+                'value' => 'Islam Hassan Alalfy',
+            ],
+            [
+                'key' => 'job',
+                'value' => 'Developer',
+            ],
+            [
+                'key' => 'birthday',
+                'value' => '01-01-1998',
+            ],
+        ];
+
+        foreach ($data as $info) {
+            Info::create($info);
+        }
+    }
+}

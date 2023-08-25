@@ -15,7 +15,7 @@ class CreateProjectMediaTable extends Migration
     {
         Schema::create('project_media', function (Blueprint $table) {
             $table->id();
-            $table->string("file" , 300);
+            $table->string("image" , 300);
             $table->foreignIdFor(\App\Models\Project::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamps();
         });

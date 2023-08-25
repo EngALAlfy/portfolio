@@ -55,7 +55,10 @@
                     </div>
 
                 </div>
+            </div>
 
+            <div class="col-12">
+                @livewire("project-images" , ["projectId" => $project->id])
             </div>
         </div>
     </div>

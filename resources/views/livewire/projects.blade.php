@@ -30,22 +30,22 @@
                         <thead>
                         <tr>
 
-                            <th style="width: 10%">
+                            <th style="width: 5%">
                                 #
                             </th>
-                            <th style="width: 25%">
+                            <th style="width: 15%">
                                 @lang('all.name')
                             </th>
-                            <th style="width: 25%">
+                            <th style="width: 15%">
                                 @lang('all.url')
                             </th>
                             <th style="width: 20%">
                                 @lang('all.photo')
                             </th>
-                            <th style="width: 15%">
+                            <th style="width: 25%">
                                 @lang('all.desc')
                             </th>
-                            <th style="width: 30%">
+                            <th style="width: 20%">
                                 @lang('all.actions')
                             </th>
                         </tr>

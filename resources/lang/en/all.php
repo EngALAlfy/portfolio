@@ -162,5 +162,6 @@ return [
     "percent" => "Percent",
     "private" => "Private",
     "public" => "Public",
+    "media" => "Media",
     "" => "",
 ];

@@ -85,6 +85,8 @@
         <script src="{{asset("assets/adminLTE/plugins/bootstrap-switch/js/bootstrap-switch.js")}}"></script>
         <script>
             $(document).ready(function () {
+                @this.set("is_private" , $("#is_private").prop('checked'));
+
                 $("#is_private").bootstrapSwitch('state', $("#is_private").prop('checked'));
 
                 Livewire.hook('element.updated', (el, component) => {
