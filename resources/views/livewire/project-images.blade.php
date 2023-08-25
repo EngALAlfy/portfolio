@@ -11,21 +11,22 @@
     </div>
     <div class="card-body">
         <div class="row">
-            @foreach($images as $image)
-                <div class="col-md-3 mb-4">
-                    <div class="card position-relative">
-                        <img src="{{ $image->imageUrl }}" alt="{{ $image->imageName }}" class="card-img-top img-fluid">
+            @forelse($images as $image)
+                <div class="col-md-3 mb-4" style="height: 250px;">
+                    <div class="card position-relative h-100">
+                        <img src="{{ $image->imageUrl }}" style="object-fit: scale-down" alt="{{ $image->imageName }}"
+                             class="card-img-top img-fluid h-100 image-previewed">
                         <div style="top:5px;right:5px;" class="position-absolute p-2">
 
                             @if ($delete_dialog)
                                 <button wire:click="deleteId({{ $image->id }})"
                                         data-target="#delete-modal" data-toggle="modal"
-                                        class="btn btn-danger btn-sm rounded-circle">
-                                    <i class="fas fa-trash p-1">
+                                        class="btn btn-danger rounded-circle">
+                                    <i class="fa fa-trash-alt">
                                     </i>
                                 </button>
                             @else
-                                @if ($deleteId == $project->id)
+                                @if ($deleteId == $image->id)
                                     <button wire:click="delete" class="btn btn-warning btn-sm">
                                         <i class="fas fa-check">
                                         </i>
@@ -33,8 +34,8 @@
                                     </button>
                                 @else
                                     <button wire:click="deleteId({{ $image->id }})"
-                                            class="btn btn-danger  btn-sm rounded-circle">
-                                        <i class="fas fa-trash p-1">
+                                            class="btn btn-danger rounded-circle">
+                                        <i class="fa fa-trash-alt">
                                         </i>
                                     </button>
                                 @endif
@@ -43,7 +44,13 @@
                         </div>
                     </div>
                 </div>
-            @endforeach
+            @empty
+                <div class="col-12">
+                    <div class="alert alert-info m-l-10 m-r-10">
+                        <h5><i class="icon fas fa-info"></i> @lang('all.no_data')</h5>
+                    </div>
+                </div>
+            @endforelse
         </div>
     </div>
 

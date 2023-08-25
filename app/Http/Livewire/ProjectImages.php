@@ -33,5 +33,6 @@ class ProjectImages extends Component
         $image = ProjectMedia::find($this->deleteId);
         $image->delete();
         $this->success();
+        $this->deleteId = null;
     }
 }

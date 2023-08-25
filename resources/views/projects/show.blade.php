@@ -16,6 +16,8 @@
 @section('content')
     <div class="container-fluid">
         <div class="row">
+            @include('includes.status')
+
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
@@ -24,7 +26,7 @@
                         </div>
                         <div class="card-tools">
                             @if($project->is_private)
-                                <i class="fa fa-2x fa-lock text-success"></i>
+                                <i class="fa fa-2x fa-lock text-success" data-toggle="tooltip" title="@lang("all.private")" data-placement="center"></i>
                             @else
                                 <i class="fa fa-2x fa-lock-open text-danger"></i>
                             @endif
