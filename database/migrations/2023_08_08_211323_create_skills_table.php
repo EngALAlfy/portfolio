@@ -16,8 +16,8 @@ class CreateSkillsTable extends Migration
         Schema::create('skills', function (Blueprint $table) {
             $table->id();
             $table->string("name");
-            $table->string("image");
-            $table->double("percent");
+            $table->string("image")->nullable();
+            $table->double("percent")->default(60);
             $table->timestamps();
         });
     }

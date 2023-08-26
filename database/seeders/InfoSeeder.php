@@ -59,6 +59,26 @@ class InfoSeeder extends Seeder
                 'key' => 'birthday',
                 'value' => '01-01-1998',
             ],
+            [
+                'key' => 'about_details',
+                'value' => "I'm Islam Hassan Alalfy, a 25-year-old developer specializing in Android and iOS app development using Flutter. With a background in engineering, I've evolved into a versatile professional with expertise in full-stack technologies, including PHP, Laravel, Symfony, Node.js, and more. As a freelancer, I've tackled diverse projects that refined my skills and adaptability. My collaborative approach complements my ability to craft captivating user interfaces using HTML, CSS, and JavaScript. Looking forward, I'm committed to driving innovative software solutions that resonate with users and make a meaningful impact.",
+            ],
+            [
+                'key' => 'clients_count',
+                'value' => '15',
+            ],
+            [
+                'key' => 'years_of_experience',
+                'value' => '4',
+            ],
+            [
+                'key' => 'projects_count',
+                'value' => '46',
+            ],
+            [
+                'key' => 'cv',
+                'value' => 'https://pdfhost.io/v/BxFeOal76_developer',
+            ],
         ];
 
         foreach ($data as $info) {

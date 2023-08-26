@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\InfoResource;
 use App\Models\Info;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\JsonResponse;
 
 class InfoController extends Controller
 {
@@ -23,11 +22,11 @@ class InfoController extends Controller
 
     /**
      * Get data as json for api
-     * @return AnonymousResourceCollection
+     * @return JsonResponse
      */
     public function ajax()
     {
-        $info = Info::latest()->get();
-        return InfoResource::collection($info);
+        $info = Info::latest()->pluck("value"   , "key");
+        return response()->json($info);
     }
 }

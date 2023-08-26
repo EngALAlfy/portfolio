@@ -91,12 +91,12 @@
                                 <select class="custom-select @error('theme') is-invalid @enderror" id="theme"
                                         wire:model="theme" placeholder="@lang('all.theme')">
 
-                                    <option value="default">default</option>
-                                    <option value="theme_1">theme 1</option>
-                                    <option value="theme_2">theme 2</option>
-                                    <option value="theme_3">theme 3</option>
-                                    <option value="theme_4">theme 4</option>
-                                    <option value="theme_5">theme 5</option>
+                                    <option value="default">Default</option>
+                                    <option value="portfolio_theme_1">Theme 1</option>
+                                    <option value="portfolio_theme_2">Theme 2</option>
+                                    <option value="portfolio_theme_3">Theme 3</option>
+                                    <option value="portfolio_theme_4">Theme 4</option>
+                                    <option value="portfolio_theme_5">Theme 5</option>
 
                                 </select>
                                 @error('theme')

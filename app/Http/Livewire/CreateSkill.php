@@ -21,7 +21,7 @@ class CreateSkill extends Component
 
     protected $rules = [
         "name" => "required|unique:skills,name|min:2|max:150|string",
-        "image" => "required|max:300|image",
+        "image" => "nullable|max:300|image",
         "percent" => "required|max:100|min:0",
     ];
 
