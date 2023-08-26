@@ -33,7 +33,7 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 |
 */
 
-//Route::get("/test", function () {});
+Route::get("/" , [HomeController::class , "front"]);
 
 Route::as("deployment.")->group(function () {
     if (app()->isLocal()) {
@@ -79,9 +79,6 @@ Route::as("deployment.")->group(function () {
     })->name("clear-cache");
 });
 
-Route::resource('backup', BackupController::class)->except(['edit', 'update', 'store']);
-Route::get('/backup/restore/{name}', [BackupController::class, 'restore'])->name('backup.restore');
-
 Route::group(
     [
         'prefix' => LaravelLocalization::setLocale(),
@@ -94,6 +91,9 @@ Route::group(
         ]
     ],
     function () {
+        Route::resource('backup', BackupController::class)->except(['edit', 'update', 'store']);
+        Route::get('/backup/restore/{name}', [BackupController::class, 'restore'])->name('backup.restore');
+
 
         Route::get("/pages/{page}/plain", [PageController::class, "show"])->name('pages.show');
 

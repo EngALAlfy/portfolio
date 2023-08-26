@@ -66,7 +66,6 @@
 
                     <div class="row">
                         <div class="col-md-6">
-
                             <div class="form-group">
                                 <label for="font">@lang('all.font')</label>
                                 <select class="custom-select @error('font') is-invalid @enderror" id="font"
@@ -84,7 +83,26 @@
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
                             </div>
+                        </div>
 
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="font">@lang('all.theme')</label>
+                                <select class="custom-select @error('theme') is-invalid @enderror" id="theme"
+                                        wire:model="theme" placeholder="@lang('all.theme')">
+
+                                    <option value="default">default</option>
+                                    <option value="theme_1">theme 1</option>
+                                    <option value="theme_2">theme 2</option>
+                                    <option value="theme_3">theme 3</option>
+                                    <option value="theme_4">theme 4</option>
+                                    <option value="theme_5">theme 5</option>
+
+                                </select>
+                                @error('theme')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -109,7 +127,7 @@
                         font-style: normal
                     }
 
-                    #font-{{ $i }}          {
+                    #font-{{ $i }}           {
                         font-family: '{{ $i }}.ttf';
                     }
                 </style>
@@ -152,8 +170,6 @@
             </script>
         @endpush
     </div>
-
-
 
 
 </div>

@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Contact;
 use App\Models\Info;
 use App\Models\Project;
+use App\Models\Setting;
 use App\Models\Skill;
 
 class HomeController extends Controller
 {
 
-    function index()
+    public function index()
     {
         $info_count = Info::count();
         $projects_count = Project::count();
@@ -19,10 +20,9 @@ class HomeController extends Controller
         return view('home.index' , compact('skills_count','contacts_count' , 'info_count' , 'skills_count' , 'projects_count'));
     }
 
-    function randomHexColor()
-    {
-        return '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+    public function front(){
+        $theme = optional(Setting::find("theme"))->value ?? "default";
+        return redirect("/themes/$theme");
     }
-
 
 }

@@ -19,6 +19,7 @@ class Settings extends Component
     public $daily_backup;
     public $collaps_sidebar;
     public $font;
+    public $theme;
 
     public function mount()
     {
@@ -27,6 +28,7 @@ class Settings extends Component
         $this->fixed_navbar = filter_var(Setting::find('fixed_navbar')->value ?? 0, FILTER_VALIDATE_BOOLEAN);
         $this->collaps_sidebar = filter_var(Setting::find('collaps_sidebar')->value ?? 0, FILTER_VALIDATE_BOOLEAN);
         $this->font = Setting::find('font')->value ?? 'font-5';
+        $this->theme = Setting::find('theme')->value ?? 'default';
    }
 
     public function updated($name, $value)
