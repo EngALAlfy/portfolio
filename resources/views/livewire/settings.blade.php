@@ -4,7 +4,6 @@
 
     <div class="card">
         <div class="card-body">
-
             <div class=" row">
                 <div class="col-md-12">
                     <div class="row">
@@ -85,25 +84,6 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="font">@lang('all.theme')</label>
-                                <select class="custom-select @error('theme') is-invalid @enderror" id="theme"
-                                        wire:model="theme" placeholder="@lang('all.theme')">
-
-                                    <option value="default">Default</option>
-                                    <option value="portfolio_theme_1">Theme 1</option>
-                                    <option value="portfolio_theme_2">Theme 2</option>
-                                    <option value="portfolio_theme_3">Theme 3</option>
-                                    <option value="portfolio_theme_4">Theme 4</option>
-                                    <option value="portfolio_theme_5">Theme 5</option>
-
-                                </select>
-                                @error('theme')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -127,7 +107,7 @@
                         font-style: normal
                     }
 
-                    #font-{{ $i }}           {
+                    #font-{{ $i }}             {
                         font-family: '{{ $i }}.ttf';
                     }
                 </style>
@@ -171,5 +151,86 @@
         @endpush
     </div>
 
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="card-title">
+                <h5>@lang("all.appearance")</h5>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="theme">@lang('all.theme')</label>
+                        <select class="custom-select @error('theme') is-invalid @enderror" id="theme"
+                                wire:model="theme" placeholder="@lang('all.theme')">
+
+                            <option value="default">Default</option>
+                            <option value="portfolio_theme_1">Theme 1</option>
+                            <option value="portfolio_theme_2">Theme 2</option>
+                            <option value="portfolio_theme_3">Theme 3</option>
+                            <option value="portfolio_theme_4">Theme 4</option>
+                            <option value="portfolio_theme_5">Theme 5</option>
+
+                        </select>
+                        @error('theme')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="color">@lang('all.color')</label>
+                        <div class="input-group">
+                            <input class="form-control @error('color') is-invalid @enderror" id="color"
+                                   wire:model="color" placeholder="@lang('all.color')"/>
+
+                            <div class="input-group-append">
+                                <div class="input-group-text"><i style="color: {{$color}};" class="fa fa-square"></i></div>
+                            </div>
+                        </div>
+                        @error('color')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="card-title">
+                <h5>@lang("all.data")</h5>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="site_name">@lang('all.site_name')</label>
+                        <input class="form-control @error('site_name') is-invalid @enderror" id="site_name"
+                               wire:model="site_name" placeholder="@lang('all.site_name')"/>
+                        @error('site_name')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="site_icon">@lang('all.site_icon')</label>
+                        <input class="form-control @error('site_icon') is-invalid @enderror" id="site_icon"
+                               wire:model="site_icon" placeholder="@lang('all.site_icon')"/>
+                        @error('site_icon')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </div>

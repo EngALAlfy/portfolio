@@ -29,6 +29,9 @@ class Settings extends Component
         $this->collaps_sidebar = filter_var(Setting::find('collaps_sidebar')->value ?? 0, FILTER_VALIDATE_BOOLEAN);
         $this->font = Setting::find('font')->value ?? 'font-5';
         $this->theme = Setting::find('theme')->value ?? 'default';
+        $this->site_name = Setting::find('site_name')->value ?? 'Portfolio';
+        $this->site_icon = Setting::find('site_icon')->value ?? 'default';
+        $this->color = Setting::find('color')->value ?? '#27AE60';
    }
 
     public function updated($name, $value)

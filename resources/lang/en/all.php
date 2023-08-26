@@ -163,5 +163,10 @@ return [
     "private" => "Private",
     "public" => "Public",
     "media" => "Media",
+    "appearance" => "Appearance",
+    "theme" => "Theme",
+    "data" => "Data",
+    "site_icon" => "Site Icon",
+    "site_name" => "Site Name",
     "" => "",
 ];
