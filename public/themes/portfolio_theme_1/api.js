@@ -97,6 +97,20 @@ $(document).ready(function () {
         });
     }
 
+    $('#contact-form').on("submit", function (e) {
+        e.preventDefault();
+        alert($('#contact-form').serializeArray());
+    })
+
+    $('#send-message').on("click", function (e) {
+        e.preventDefault();
+        if(!document.querySelector("#contact-form").checkValidity()){
+            document.querySelector("#contact-form").reportValidity();
+        }else{
+           $("#contact-form").submit();
+        }
+    })
+
     fetchInfo();
     fetchSkills();
     fetchProjects();

@@ -25,24 +25,12 @@ class ContactController extends Controller
         return view('contacts.index' , compact('contacts'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        $phone = optional(Setting::find("phone"))->value;
-        $email = optional(Setting::find("email"))->value;
-        $address = optional(Setting::find("address"))->value;
-        return view('website.contact' , compact('email' , 'phone' , 'address'));
-    }
 
     /**
      * Store a newly created resource in storage.
      *
      * @param  \App\Http\Requests\StoreContactRequest  $request
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function store(StoreContactRequest $request)
     {
@@ -50,9 +38,7 @@ class ContactController extends Controller
 
         Contact::create($data);
 
-        $this->success();
-
-        return redirect()->route('website.contact.create');
+        return response()->json(true);
     }
 
     /**
