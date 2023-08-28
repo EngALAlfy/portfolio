@@ -1,48 +1,87 @@
+const APIs = [
+    'https://portfolio.alalfy.com/api/info',
+    'https://portfolio.alalfy.com/api/skills',
+    'https://portfolio.alalfy.com/api/projects',
+];
+
 $(document).ready(function () {
-    function fetchInfo() {
-        $.ajax({
-            url: 'https://portfolio.alalfy.com/api/info',
-            method: 'GET',
-            dataType: 'json',
-            success: function (data) {
-                console.log(data);
 
-                $("#name").text(data["name"]);
-                $("#job").text(data["job"]);
-                $("#about-info").text(data["about"]);
-                $("#about-details").text(data["about_details"]);
-                $("#clients-count").text(data["clients_count"]);
-                $("#projects-count").text(data["projects_count"]);
-                $("#years-experience").text(data["years_of_experience"]);
-                $("#contact-message").text(data["contact_message"]);
-
-                $("#location").text(data["location"]);
-                $("#email").text(data["email"]);
-                $("#phone").text(data["phone"]);
-                $("#languages").text(data["languages"]);
-                $("#education").text(data["education"]);
-
-                $("#cv-btn-1").attr('href', data["cv"]);
-                $("#cv-btn-2").attr('href', data["cv"]);
-                $("#facebook-btn").attr('href', data["facebook"]);
-                $("#github-btn").attr('href', data["github"]);
-                $("#paypal-btn").attr('href', data["paypal"]);
-            },
-            error: function (error) {
-                console.log('Error:', error);
-            }
-        });
+    async function fetchData() {
+        showLoader();
+        try {
+            let [{data: info}, {data: skills}, {data: projects}] = await Promise.all(APIs.map(value => axios.get(value)));
+            handleInfoData(info);
+            handleSkillsData(skills);
+            handleProjectsData(projects);
+        } catch (e) {
+            console.log(e);
+        }
+        hideLoader();
     }
 
-    function fetchSkills() {
-        $.ajax({
-            url: 'https://portfolio.alalfy.com/api/skills',
-            method: 'GET',
-            dataType: 'json',
-            success: function (data) {
-                data.data.forEach(function (skill) {
-                    $("#skills").append(
-                        `<div class="progress-bar">
+    async function sendMessage() {
+        showLoader();
+        let result = await axios.post('https://portfolio.alalfy.com/api/contacts', document.querySelector("#contact-form") , {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        hideLoader();
+        if (result.data === true) {
+            Swal.fire(
+                'Good job!',
+                'You have send message successfully',
+                'success'
+            );
+            $('#contact-form')[0].reset();
+        }
+    }
+
+    $('#contact-form').on("submit", function (e) {
+        e.preventDefault();
+        let message = sendMessage();
+    })
+
+    $('#send-message').on("click", function (e) {
+        e.preventDefault();
+        if (!document.querySelector("#contact-form").checkValidity()) {
+            document.querySelector("#contact-form").reportValidity();
+        } else {
+            $("#contact-form").submit();
+        }
+    })
+
+    const promise = fetchData();
+});
+
+function handleInfoData(data) {
+    $("#name").text(data["name"]);
+    $("#job").text(data["job"]);
+    $("#about-info").text(data["about"]);
+    $("#about-details").text(data["about_details"]);
+    $("#clients-count").text(data["clients_count"]);
+    $("#projects-count").text(data["projects_count"]);
+    $("#years-experience").text(data["years_of_experience"]);
+    $("#contact-message").text(data["contact_message"]);
+
+    $("#location").text(data["location"]);
+    $("#email").text(data["email"]);
+    $("#phone").text(data["phone"]);
+    $("#languages").text(data["languages"]);
+    $("#education").text(data["education"]);
+
+    $("#cv-btn-1").attr('href', data["cv"]);
+    $("#cv-btn-2").attr('href', data["cv"]);
+    $("#facebook-btn").attr('href', data["facebook"]);
+    $("#github-btn").attr('href', data["github"]);
+    $("#paypal-btn").attr('href', data["paypal"]);
+    $("#linkedin-btn").attr('href', data["linkedin"]);
+}
+
+function handleSkillsData(data) {
+    data.data.forEach(function (skill) {
+        $("#skills").append(
+            `<div class="progress-bar">
                     <p class="prog-title">${skill.name}</p>
                     <div class="progress-con">
                         <p class="prog-text">${skill.percent}%</p>
@@ -51,25 +90,14 @@ $(document).ready(function () {
                         </div>
                     </div>
                 </div>`
-                    );
-                });
-            },
-            error: function (error) {
-                console.log('Error:', error);
-            }
-        });
-    }
+        );
+    });
+}
 
-    function fetchProjects() {
-        $.ajax({
-            url: 'https://portfolio.alalfy.com/api/projects',
-            method: 'GET',
-            dataType: 'json',
-            success: function (data) {
-                console.log(data)
-                data.data.forEach(function (project) {
-                    $("#projects").append(
-                        `<div class="portfolio-item">
+function handleProjectsData(data) {
+    data.data.forEach(function (project) {
+        $("#projects").append(
+            `<div class="portfolio-item">
                 <div class="image">
                     <img src="${project.imageUrl}" alt="${project.name}">
                 </div>
@@ -88,30 +116,22 @@ $(document).ready(function () {
                     </div>
                 </div>
             </div>`
-                    );
-                });
-            },
-            error: function (error) {
-                console.log('Error:', error);
-            }
-        });
-    }
+        );
+    });
+}
 
-    $('#contact-form').on("submit", function (e) {
-        e.preventDefault();
-        alert($('#contact-form').serializeArray());
-    })
+// Create the loader element
+var $loader = $('<div id="loading-overlay"><div class="loader"></div></div>');
 
-    $('#send-message').on("click", function (e) {
-        e.preventDefault();
-        if(!document.querySelector("#contact-form").checkValidity()){
-            document.querySelector("#contact-form").reportValidity();
-        }else{
-           $("#contact-form").submit();
-        }
-    })
+// Show the loader
+function showLoader() {
+    $("body").append($loader);
+    $loader.fadeIn();
+}
 
-    fetchInfo();
-    fetchSkills();
-    fetchProjects();
-});
+// Hide the loader
+function hideLoader() {
+    $loader.fadeOut(function () {
+        $loader.remove(); // Remove the loader element after fading out
+    });
+}
