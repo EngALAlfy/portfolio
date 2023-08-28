@@ -79,6 +79,22 @@ class InfoSeeder extends Seeder
                 'key' => 'cv',
                 'value' => 'https://pdfhost.io/v/BxFeOal76_developer',
             ],
+            [
+                'key' => 'location',
+                'value' => 'Cairo , Egypt',
+            ],[
+                'key' => 'languages',
+                'value' => 'Arabic , English',
+            ],[
+                'key' => 'education',
+                'value' => 'Faculty of engineering Al Azhar university',
+            ],[
+                'key' => 'facebook',
+                'value' => 'https://www.facebook.com/EngineerMix',
+            ],[
+                'key' => 'paypal',
+                'value' => 'https://paypal.me/islamalalfy?country.x=EG&locale.x=ar_EG',
+            ],
         ];
 
         foreach ($data as $info) {

@@ -31,6 +31,18 @@ class SettingSeeder extends Seeder
                 'key' => 'collaps_sidebar',
                 'value' => 'false',
             ],
+            [
+                'key' => 'color',
+                'value' => '#27AE60',
+            ],
+            [
+                'key' => 'site_name',
+                'value' => 'Portfolio',
+            ],
+            [
+                'key' => 'theme',
+                'value' => 'portfolio_theme_1',
+            ],
         ];
 
         foreach ($settings as $setting) {

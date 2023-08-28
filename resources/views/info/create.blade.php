@@ -20,9 +20,10 @@
                 </div>
 
                 <div class="form-group">
-                    <input wire:model="value" name="value"
+                    <textarea wire:model="value" name="value"
                            class="form-control @error('desc') is-invalid @enderror" placeholder="@lang('all.desc')"
                            rows="4">
+                    </textarea>
                     @error('value')
                     <span class="invalid-feedback">{{ $message }}</span>
                     @enderror

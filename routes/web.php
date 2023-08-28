@@ -115,8 +115,8 @@ Route::group(
             // settings
             Route::get('/settings', [SettingController::class, 'index'])->name('settings');
             Route::get('/contacts', [ContactController::class, 'index'])->name('contacts.index');
-            Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');
             Route::delete('/contacts/all', [ContactController::class, 'destroyAll'])->name('contacts.destroyAll');
+            Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');
 
             // resources
             Route::resource('projects', ProjectController::class)->only(['index', 'show', 'destroy']);

@@ -2,7 +2,6 @@
     @include('includes.status')
 
 
-
     <div class="card">
         <div class="card-header">
             <div class="card-title">
@@ -48,10 +47,21 @@
                                 </td>
 
                                 <td>
-                                    {!! $info->value !!}
+                                    @if(str_starts_with($info->value , "http"))
+                                        <a target="_blank" href="{!! $info->value !!}">{!! $info->value !!}</a>
+                                    @else
+                                        {!! $info->value !!}
+                                    @endif
                                 </td>
 
                                 <td class="project-actions text-right">
+
+                                    <button wire:click="edit('{{ $info->key }}')"
+                                            class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit">
+                                        </i>
+                                        @lang('all.edit')
+                                    </button>
 
                                     @if ($delete_dialog)
                                         <button wire:click="deleteId('{{ $info->key }}')"
@@ -108,11 +118,22 @@
     </div>
 
     @livewire('create-info')
+    @livewire('edit-info')
 
     @push('scripts')
         <script>
             Livewire.on('info_stored', () => {
                 $('#add-info-modal').modal('hide');
+            });
+        </script>
+
+        <script>
+            Livewire.on('info_edit', (id) => {
+                $('#edit-info-modal').modal('show');
+            });
+
+            Livewire.on('info_updated', () => {
+                $('#edit-info-modal').modal('hide');
             });
         </script>
     @endpush

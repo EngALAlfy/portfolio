@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProjectController;
@@ -22,3 +23,5 @@ Route::get('/projects/{project:slug}', [ProjectController::class, "ajaxShow"]);
 Route::get('/info', [InfoController::class, "ajax"]);
 Route::get('/skills', [SkillController::class, "ajax"]);
 Route::get('/pages', [PageController::class, "ajax"]);
+
+Route::post('/contacts', [ContactController::class, "store"]);

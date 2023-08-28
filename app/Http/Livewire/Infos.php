@@ -26,7 +26,7 @@ class Infos extends Component
     // settings
     public $delete_dialog;
     protected $paginationTheme = 'bootstrap';
-    protected $listeners = ['info_stored' => '$refresh'];
+    protected $listeners = ['info_stored' => '$refresh' , 'info_updated' => '$refresh'];
     protected $queryString = [
         'search' => ['except' => ''],
         'perPage' => ['except' => ''],
@@ -44,6 +44,11 @@ class Infos extends Component
         return view('livewire.infos', [
             'infos' => Info::whereNotIn("key", self::INFOS)->where('key', 'like', '%' . $this->search . '%')->orderBy($this->orderBy, $this->order)->paginate($this->perPage)
         ]);
+    }
+
+    function edit($key)
+    {
+        $this->emit("info_edit" , $key);
     }
 
     function deleteId($id)
