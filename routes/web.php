@@ -119,7 +119,7 @@ Route::group(
             Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');
 
             // resources
-            Route::resource('projects', ProjectController::class)->only(['index', 'show', 'destroy']);
+            Route::resource('projects', ProjectController::class)->except(['edit', 'update']);
             Route::resource('info', InfoController::class)->only(['index']);
             Route::resource('skills', SkillController::class)->only(['index']);
             Route::resource('users', UserController::class);

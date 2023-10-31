@@ -1,3 +1,6 @@
+/*
+ * RTL Styles
+*/
 
 [class*=icheck-]>input:first-child+label::before {
     margin-left: unset;

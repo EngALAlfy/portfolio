@@ -1,106 +1,156 @@
-<div wire:ignore.self class="modal fade" id="add-project-modal" tabindex="-1" role="dialog">
-    <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title">@lang('all.add') @lang('all.project')</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="@lang('all.close')">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
+@extends('layout.panel')
 
-                @include('includes.status')
+@section('title')
+    @lang('all.add') @lang('all.project')
+@endsection
 
-                <div class="form-group">
-                    <input wire:model.defer="name" name="name"
-                           class="form-control @error('name') is-invalid @enderror" placeholder="@lang('all.name')">
-                    @error('name')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                    @enderror
-                </div>
+@section('page_title')
+    @lang('all.add') @lang('all.project')
+@endsection
 
-                @include('includes.image-input' , ["height" => 300 , "width" => 300])
+@push('breadcrumb')
+    <li class="breadcrumb-item"><a href="{{ route('admin.projects.index') }}">@lang('all.projects')</a></li>
+@endpush
 
-                <div class="form-group">
-                    <input wire:model.defer="github_url" name="github_url"
-                           class="form-control @error('github_url') is-invalid @enderror"
-                           placeholder="@lang('all.github_url')">
-                    @error('github_url')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                    @enderror
-                </div>
+@section('breadcrumb_title')
+    @lang('all.add') @lang('all.project')
+@endsection
 
-                <div class="form-group">
-                    <input wire:model.defer="demo_url" name="demo_url"
-                           class="form-control @error('demo_url') is-invalid @enderror"
-                           placeholder="@lang('all.demo_url')">
-                    @error('demo_url')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                    @enderror
-                </div>
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
 
-                <div class="form-group">
-                    <textarea wire:model.defer="description" name="description"
-                           class="form-control @error('description') is-invalid @enderror"
-                              placeholder="@lang('all.desc')" rows="4"></textarea>
-                    @error('description')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                    @enderror
-                </div>
+                <form method="post" enctype="multipart/form-data" action="{{ route('admin.projects.store') }}">
 
-                <div  wire:ignore class="form-group text-center">
-                    <input
-                        type="checkbox"
-                        class="@error('is_private') is-invalid @enderror"
-                        name="is_private" checked
-                        id="is_private"
-                        data-bootstrap-switch
-                        data-size="large"
-                        data-on-text="@lang("all.private")"
-                        data-off-text="@lang("all.public")"
-                        data-off-color="danger" data-on-color="success">
+                    @csrf
+                    @method('post')
 
-                    @error('is_private')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                    @enderror
-                </div>
+                    <div class="card">
+                        <div class="card-body">
+                            @include('includes.status')
 
-            </div>
-            <div class="modal-footer justify-content-between">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@lang('all.cancel')</button>
-                <button wire:click="store" class="btn btn-primary">
-                    @lang('all.save')
-                </button>
+                            <div class="form-group">
+                                <label for="name">
+                                    @lang("all.name")
+                                </label>
+                                <input id="name" name="name"
+                                       class="form-control @error('name') is-invalid @enderror"
+                                       placeholder="@lang('all.name')">
+
+                                @error('name')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            @include('includes.image-with-preview' , ["height" => 300 , "width" => 300 , "field_name" => "image"])
+
+                            <div class="form-group">
+                                <label for="github_url">@lang('all.github_url')</label>
+                                <input id="github_url" name="github_url"
+                                       class="form-control @error('github_url') is-invalid @enderror"
+                                       placeholder="@lang('all.github_url')">
+                                @error('github_url')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label for="demo_url">@lang('all.demo_url')</label>
+                                <input id="demo_url" name="demo_url"
+                                       class="form-control @error('demo_url') is-invalid @enderror"
+                                       placeholder="@lang('all.demo_url')">
+                                @error('demo_url')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div dir="ltr" class="form-group text-left">
+                                <label for="description" class="text-right w-100">@lang('all.desc')</label>
+                                <textarea id="description" name="description"
+                                          class="@error('description') is-invalid @enderror"></textarea>
+                                @error('description')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="form-group text-center">
+                                <input
+                                    type="checkbox"
+                                    class="@error('is_private') is-invalid @enderror"
+                                    name="is_private" checked
+                                    id="is_private"
+                                    value="1"
+                                    data-bootstrap-switch
+                                    data-size="large"
+                                    data-on-text="@lang("all.private")"
+                                    data-off-text="@lang("all.public")"
+                                    data-off-color="danger" data-on-color="success">
+
+                                @error('is_private')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer justify-content-between">
+                            <button type="reset" class="btn btn-default">@lang('all.cancel')</button>
+                            <button type="submit" class="btn btn-primary">
+                                @lang('all.save')
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+
             </div>
         </div>
-        <!-- /.modal-content -->
     </div>
-    <!-- /.modal-dialog -->
+@endsection
 
-    @push("styles")
-        <link rel="stylesheet" href="{{asset("assets/adminLTE/plugins/bootstrap-switch/css/bootstrap2/bootstrap-switch.css")}}">
-    @endpush
+@push("styles")
+    <link rel="stylesheet" href="{{asset("assets/adminLTE/plugins/bootstrap-switch/css/bootstrap2/bootstrap-switch.css")}}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
 
-    @push("scripts")
-        <script src="{{asset("assets/adminLTE/plugins/bootstrap-switch/js/bootstrap-switch.js")}}"></script>
-        <script>
-            $(document).ready(function () {
-                @this.set("is_private" , $("#is_private").prop('checked'));
+    <style>
+        .editor-toolbar.fullscreen{
+            margin-top: 57px!important;
+        }
 
-                $("#is_private").bootstrapSwitch('state', $("#is_private").prop('checked'));
+        .CodeMirror-fullscreen{
+            margin-top: 57px!important;
+        }
+    </style>
 
-                Livewire.hook('element.updated', (el, component) => {
-                    $("#is_private").bootstrapSwitch('state', $("#is_private").prop('checked'));
-                });
+@endpush
 
-                $('#is_private').bootstrapSwitch("onSwitchChange" ,function (e , state) {
-                   @this.set("is_private" , state);
-                });
+@push("scripts")
+    <script src="{{asset("assets/adminLTE/plugins/bootstrap-switch/js/bootstrap-switch.js")}}"></script>
+    <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $('#is_private').bootstrapSwitch({
+
             });
 
-        </script>
-    @endpush
+            var simplemde = new SimpleMDE({
+                element: $("#description")[0],
+                autosave: {
+                    enabled: true,
+                    uniqueId: "project_readme",
+                    delay: 1000,
+                },
+                placeholder:"Enter Markdown Readme",
+                hideIcons:[
+                    'side-by-side'
+                ]
+            });
 
-</div>
+        });
+
+    </script>
+@endpush
 
 

@@ -33,11 +33,14 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-12 d-flex">
-                                <p>{{$project->description}}</p>
-                                <img width="200" height="200" src="{{$project->image_url}}" class="img-fluid image-previewed ml-auto"
+                        <div class="row justify-content-center">
+                            <div class="col-md-9 text-center mb-5">
+                                <img src="{{$project->image_url}}" class="img-fluid image-previewed ml-auto"
                                      alt="{{$project->image_name}}">
+                            </div>
+
+                            <div class="col-md-10 text-left bg-gray-light p-5" style="direction: ltr">
+                                {!! \Illuminate\Support\Str::markdown($project->description) !!}
                             </div>
                         </div>
                     </div>

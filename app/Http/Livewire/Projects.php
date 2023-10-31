@@ -25,7 +25,6 @@ class Projects extends Component
     // settings
     public $delete_dialog;
 
-    protected $listeners = ['project_stored' => '$refresh'];
 
     protected $queryString = [
         'search' => ['except' => ''],

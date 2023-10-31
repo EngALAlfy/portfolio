@@ -17,11 +17,11 @@ class CreateProjectsTable extends Migration
             $table->id();
             $table->string("name");
             $table->string("slug")->index()->unique();
-            $table->string("description" , 600);
+            $table->text("description");
             $table->string("image");
             $table->string("demo_url");
             $table->string("github_url");
-            $table->boolean("is_private");
+            $table->boolean("is_private")->default(false);
             $table->timestamps();
         });
     }

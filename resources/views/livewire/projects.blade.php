@@ -13,9 +13,9 @@
 
 
             <div class="d-flex card-tools">
-                <button class="btn btn-success" data-toggle="modal" data-target="#add-project-modal" type="button"><i
+                <a class="btn btn-success" href="{{route("admin.projects.create")}}"><i
                         class="fa fa-plus mr-2"></i> @lang('all.add')
-                </button>
+                </a>
             </div>
         </div>
         <div class="card-body p-0">
@@ -33,17 +33,14 @@
                             <th style="width: 5%">
                                 #
                             </th>
-                            <th style="width: 15%">
+                            <th style="width: 25%">
                                 @lang('all.name')
                             </th>
-                            <th style="width: 15%">
+                            <th style="width: 25%">
                                 @lang('all.url')
                             </th>
-                            <th style="width: 20%">
-                                @lang('all.photo')
-                            </th>
                             <th style="width: 25%">
-                                @lang('all.desc')
+                                @lang('all.photo')
                             </th>
                             <th style="width: 20%">
                                 @lang('all.actions')
@@ -69,10 +66,6 @@
 
                                 <td>
                                     {!! $project->imageHtml !!}
-                                </td>
-
-                                <td>
-                                    {{ Str::substr($project->description , 0 , 100) }}
                                 </td>
 
                                 <td class="project-actions text-right">
@@ -130,16 +123,6 @@
 
 
     </div>
-
-    @livewire('create-project')
-
-    @push('scripts')
-        <script>
-            Livewire.on('project_stored', () => {
-                $('#add-project-modal').modal('hide');
-            });
-        </script>
-    @endpush
 
     {{-- @include('tests.create') --}}
     @include('includes.delete')

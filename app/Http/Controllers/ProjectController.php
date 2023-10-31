@@ -24,6 +24,27 @@ class ProjectController extends Controller
         return view("projects.index");
     }
 
+    function create(){
+        return view("projects.create");
+    }
+
+    public function store(StoreProjectRequest $request){
+
+        $data = $request->validated();
+
+        if (isset($data['image'])){
+            $data['image'] = upload_image($data['image']);
+        }
+
+        $data['slug'] = \Str::slug($data["name"]);
+
+        Project::create($data);
+
+        $this->success();
+
+        return redirect()->route('admin.projects.index');
+    }
+
     /**
      * Get data as json for api
      * @return AnonymousResourceCollection
