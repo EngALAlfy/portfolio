@@ -1,7 +1,7 @@
 const APIs = [
-    'https://portfolio.alalfy.com/api/info',
-    'https://portfolio.alalfy.com/api/skills',
-    'https://portfolio.alalfy.com/api/projects',
+    'https://alalfy.com/api/info',
+    'https://alalfy.com/api/skills',
+    'https://alalfy.com/api/projects',
 ];
 
 $(document).ready(function () {
