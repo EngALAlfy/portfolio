@@ -21,7 +21,7 @@ $(document).ready(function () {
 
     async function sendMessage() {
         showLoader();
-        let result = await axios.post('https://portfolio.alalfy.com/api/contacts', document.querySelector("#contact-form") , {
+        let result = await axios.post('https://alalfy.com/api/contacts', document.querySelector("#contact-form") , {
             headers: {
                 'Content-Type': 'application/json'
             }
