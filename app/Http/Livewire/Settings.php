@@ -20,6 +20,9 @@ class Settings extends Component
     public $collaps_sidebar;
     public $font;
     public $theme;
+    public $site_name;
+    public $site_icon;
+    public $color;
 
     public function mount()
     {
