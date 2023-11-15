@@ -22,7 +22,7 @@ class HomeController extends Controller
 
     public function front(){
         $theme = optional(Setting::find("theme"))->value ?? "default";
-        return redirect("/themes/$theme/index.html");
+        return redirect("/themes/$theme");
     }
 
 }

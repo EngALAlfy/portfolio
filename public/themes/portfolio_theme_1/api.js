@@ -1,7 +1,7 @@
 const APIs = [
-    'https://portfolio.test/api/info',
-    'https://portfolio.test/api/skills',
-    'https://portfolio.test/api/projects',
+    'https://alalfy.com/api/info',
+    'https://alalfy.com/api/skills',
+    'https://alalfy.com/api/projects',
 ];
 
 $(document).ready(function () {
@@ -21,7 +21,7 @@ $(document).ready(function () {
 
     async function sendMessage() {
         showLoader();
-        let result = await axios.post('https://portfolio.test/api/contacts', document.querySelector("#contact-form") , {
+        let result = await axios.post('https://alalfy.com/api/contacts', document.querySelector("#contact-form") , {
             headers: {
                 'Content-Type': 'application/json'
             }

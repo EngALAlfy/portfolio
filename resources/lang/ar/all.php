@@ -39,8 +39,6 @@ return [
     "backup" => "باك اب",
     "daily_backup" => "باك اب يومي",
     "dark_mode" => "الوضع الداكن",
-    "text_mode" => "نص",
-    "file_mode" => "ملف",
     "clean_backups" => "تنظيف الباك اب",
     "delete_dialog" => "تحذير الحذف",
     "whatsapp_helper" => "ادخل رقم واتساب لاستلام الطلبات بدون علامه +",

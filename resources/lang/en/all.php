@@ -39,8 +39,6 @@ return [
     "backup" => "Backup",
     "daily_backup" => "Daily backup",
     "dark_mode" => "Dark mode",
-    "text_mode" => "Text",
-    "file_mode" => "File",
     "clean_backups" => "Clean backups",
     "delete_dialog" => "Delete dialog",
     "no_data" => "No data",

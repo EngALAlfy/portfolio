@@ -16,7 +16,6 @@ class CreateInfo extends Component
 
     public $key;
     public $value;
-    public $file_mode;
 
     protected $listeners = ['info_stored' => '$refresh'];
 
@@ -26,19 +25,11 @@ class CreateInfo extends Component
     ];
 
     public function updated($propertyName){
-        if($propertyName == "file_mode") {
-            $this->value = null;
-        }
         $this->validateOnly($propertyName);
     }
 
 
     public function store(){
-
-        if($this->file_mode)
-        {
-            $this->value = $this->value->store('files');
-        }
 
         $data = $this->validate();
 
