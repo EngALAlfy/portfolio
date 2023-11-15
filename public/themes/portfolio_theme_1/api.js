@@ -55,6 +55,7 @@ $(document).ready(function () {
 });
 
 function handleInfoData(data) {
+    document.title = data["site_name"];
     $("#name").text(data["name"]);
     $("#job").text(data["job"]);
     $("#about-info").text(data["about"]);
@@ -107,11 +108,11 @@ function handleProjectsData(data) {
                         <a href="${project.github_url}" class="icon">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="${project.demo_url}" class="icon">
+                        <a href="project-details.html?project=${project.slug}" class="icon">
                             <i class="fa fa-eye"></i>
                         </a>
-                        <a href="#" class="icon">
-                            <i class="fab fa-youtube"></i>
+                        <a href="${project.demo_url}" class="icon">
+                            <i class="fa fa-external-link-alt"></i>
                         </a>
                     </div>
                 </div>

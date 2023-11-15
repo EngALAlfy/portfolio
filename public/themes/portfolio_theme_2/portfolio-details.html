@@ -34,7 +34,7 @@
 <header id="header" class="fixed-top">
     <div class="container d-flex align-items-center justify-content-between">
 
-        <h1 class="logo"><a href="index.html">Portfolio</a></h1>
+        <h1 class="logo"><a href="index.html" id="site_name">Portfolio</a></h1>
         <!-- Uncomment below if you prefer to use an image logo -->
         <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
 
@@ -65,10 +65,10 @@
 <main id="main">
 
     <!-- ======= Portfolio Details Section ======= -->
-    <section id="portfolio-details" class="portfolio-details">
+    <section id="portfolio-details" class="portfolio-details mb-5">
         <div class="container">
             <div class="row gy-4">
-                <div class="col-lg-6">
+                <div class="col-lg-5">
                     <div class="portfolio-details-slider swiper">
                         <div class="swiper-wrapper align-items-center">
 
@@ -87,10 +87,8 @@
                         </div>
                         <div class="swiper-pagination"></div>
                     </div>
-                </div>
 
-                <div class="col-lg-6">
-                    <div class="portfolio-info">
+                    <div class="portfolio-info bg-white">
                         <h3>Project information</h3>
                         <ul>
                             <li><strong>Name</strong>: <span id="project_name"></span></li>
@@ -100,9 +98,13 @@
                             <li><strong>Git URL</strong>: <a  id="project_git" href="#"></a></li>
                         </ul>
                     </div>
+                </div>
+
+                <div class="col-lg-7 bg-white px-5 pb-4">
                     <div class="portfolio-description" id="project_description">
                     </div>
                 </div>
+
 
             </div>
 
@@ -134,7 +136,7 @@
 <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 <script src="assets/vendor/typed.js/typed.umd.js"></script>
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.js" integrity="sha512-lK6oZEScytehJvHjR7R03NENoR6dMjpv7PkyQacFi8rux5YxIaYu7tsOCGbZ/RRH8GFnR82LOAp267kxD+q+qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <!-- Template Project JS File -->
 <script src="assets/js/project.js"></script>
 

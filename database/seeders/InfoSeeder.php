@@ -80,6 +80,17 @@ class InfoSeeder extends Seeder
                 'value' => 'https://pdfhost.io/v/BxFeOal76_developer',
             ],
             [
+                'key' => 'site_name',
+                'value' => 'ALALFY Portfolio',
+            ],[
+                'key' => 'copyright',
+                'value' => '&copy; Copyright <strong>ALAlfy</strong>. All Rights Reserved 2023',
+            ],
+            [
+                'key' => 'site_logo',
+                'value' => '',
+            ],
+            [
                 'key' => 'location',
                 'value' => 'Cairo , Egypt',
             ],[
