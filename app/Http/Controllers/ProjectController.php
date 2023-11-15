@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\ProjectResource;
-use App\Models\Project;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
+use App\Http\Resources\ProjectResource;
+use App\Models\Project;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -24,15 +24,12 @@ class ProjectController extends Controller
         return view("projects.index");
     }
 
-    function create(){
-        return view("projects.create");
-    }
-
-    public function store(StoreProjectRequest $request){
+    public function store(StoreProjectRequest $request)
+    {
 
         $data = $request->validated();
 
-        if (isset($data['image'])){
+        if (isset($data['image'])) {
             $data['image'] = upload_image($data['image']);
         }
 
@@ -45,15 +42,22 @@ class ProjectController extends Controller
         return redirect()->route('admin.projects.index');
     }
 
- function edit(Project $project){
-        return view("projects.edit" , compact("project"));
+    function create()
+    {
+        return view("projects.create");
     }
 
-    public function update(UpdateProjectRequest $request , Project $project){
+    function edit(Project $project)
+    {
+        return view("projects.edit", compact("project"));
+    }
+
+    public function update(UpdateProjectRequest $request, Project $project)
+    {
 
         $data = $request->validated();
 
-        if (isset($data['image'])){
+        if (isset($data['image'])) {
             $data['image'] = upload_image($data['image']);
         }
 
@@ -85,7 +89,7 @@ class ProjectController extends Controller
      */
     public function show(Project $project)
     {
-        return view("projects.show" , compact("project"));
+        return view("projects.show", compact("project"));
     }
 
     /**
