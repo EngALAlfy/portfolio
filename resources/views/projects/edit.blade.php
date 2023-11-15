@@ -46,7 +46,52 @@
 
                             @include('includes.image-with-preview', ["height" => 300, "width" => 300, "field_name" => "image", "image_url" => $project->image_url])
 
-                            <!-- Add other fields with their respective values -->
+                            <div class="form-group">
+                                <label for="github_url">@lang('all.github_url')</label>
+                                <input id="github_url" name="github_url"
+                                       class="form-control @error('github_url') is-invalid @enderror"
+                                       placeholder="@lang('all.github_url')" value="{{ $project->github_url }}">
+                                @error('github_url')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label for="demo_url">@lang('all.demo_url')</label>
+                                <input id="demo_url" name="demo_url"
+                                       class="form-control @error('demo_url') is-invalid @enderror"
+                                       placeholder="@lang('all.demo_url')" value="{{ $project->demo_url }}">
+                                @error('demo_url')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div dir="ltr" class="form-group text-left">
+                                <label for="description" class="text-right w-100">@lang('all.desc')</label>
+                                <textarea id="description" name="description"
+                                          class="@error('description') is-invalid @enderror">{{ $project->description }}</textarea>
+                                @error('description')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="form-group text-center">
+                                <input
+                                    type="checkbox"
+                                    class="@error('is_private') is-invalid @enderror"
+                                    name="is_private" {{ $project->is_private ? 'checked' : '' }}
+                                    id="is_private"
+                                    value="1"
+                                    data-bootstrap-switch
+                                    data-size="large"
+                                    data-on-text="@lang("all.private")"
+                                    data-off-text="@lang("all.public")"
+                                    data-off-color="danger" data-on-color="success">
+
+                                @error('is_private')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
 
                         </div>
 
@@ -66,9 +111,45 @@
 @endsection
 
 @push("styles")
-    <!-- Add any additional styles needed for the edit form -->
+    <link rel="stylesheet" href="{{asset("assets/adminLTE/plugins/bootstrap-switch/css/bootstrap2/bootstrap-switch.css")}}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
+
+    <style>
+        .editor-toolbar.fullscreen{
+            margin-top: 57px!important;
+        }
+
+        .CodeMirror-fullscreen{
+            margin-top: 57px!important;
+        }
+    </style>
+
 @endpush
 
 @push("scripts")
-    <!-- Add any additional scripts needed for the edit form -->
+    <script src="{{asset("assets/adminLTE/plugins/bootstrap-switch/js/bootstrap-switch.js")}}"></script>
+    <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $('#is_private').bootstrapSwitch({
+
+            });
+
+            var simplemde = new SimpleMDE({
+                element: $("#description")[0],
+                autosave: {
+                    enabled: true,
+                    uniqueId: "project_readme",
+                    delay: 1000,
+                },
+                placeholder:"Enter Markdown Readme",
+                hideIcons:[
+                    'side-by-side'
+                ]
+            });
+
+        });
+
+    </script>
 @endpush

@@ -1,20 +1,19 @@
 @extends('layout.panel')
 
 @section('title')
-    @lang('all.edit') @lang('all.project')
+    @lang('all.add') @lang('all.project')
 @endsection
 
 @section('page_title')
-    @lang('all.edit') @lang('all.project')
+    @lang('all.add') @lang('all.project')
 @endsection
 
 @push('breadcrumb')
     <li class="breadcrumb-item"><a href="{{ route('admin.projects.index') }}">@lang('all.projects')</a></li>
-    <li class="breadcrumb-item active">@lang('all.edit')</li>
 @endpush
 
 @section('breadcrumb_title')
-    @lang('all.edit') @lang('all.project')
+    @lang('all.add') @lang('all.project')
 @endsection
 
 @section('content')
@@ -22,10 +21,10 @@
         <div class="row">
             <div class="col-12">
 
-                <form method="post" enctype="multipart/form-data" action="{{ route('admin.projects.update', $project->id) }}">
+                <form method="post" enctype="multipart/form-data" action="{{ route('admin.projects.store') }}">
 
                     @csrf
-                    @method('put')
+                    @method('post')
 
                     <div class="card">
                         <div class="card-body">
@@ -37,20 +36,20 @@
                                 </label>
                                 <input id="name" name="name"
                                        class="form-control @error('name') is-invalid @enderror"
-                                       placeholder="@lang('all.name')" value="{{ $project->name }}">
+                                       placeholder="@lang('all.name')">
 
                                 @error('name')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
                             </div>
 
-                            @include('includes.image-with-preview', ["height" => 300, "width" => 300, "field_name" => "image", "image_url" => $project->image_url])
+                            @include('includes.image-with-preview' , ["height" => 300 , "width" => 300 , "field_name" => "image"])
 
                             <div class="form-group">
                                 <label for="github_url">@lang('all.github_url')</label>
                                 <input id="github_url" name="github_url"
                                        class="form-control @error('github_url') is-invalid @enderror"
-                                       placeholder="@lang('all.github_url')" value="{{ $project->github_url }}">
+                                       placeholder="@lang('all.github_url')">
                                 @error('github_url')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -60,7 +59,7 @@
                                 <label for="demo_url">@lang('all.demo_url')</label>
                                 <input id="demo_url" name="demo_url"
                                        class="form-control @error('demo_url') is-invalid @enderror"
-                                       placeholder="@lang('all.demo_url')" value="{{ $project->demo_url }}">
+                                       placeholder="@lang('all.demo_url')">
                                 @error('demo_url')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -69,7 +68,7 @@
                             <div dir="ltr" class="form-group text-left">
                                 <label for="description" class="text-right w-100">@lang('all.desc')</label>
                                 <textarea id="description" name="description"
-                                          class="@error('description') is-invalid @enderror">{{ $project->description }}</textarea>
+                                          class="@error('description') is-invalid @enderror"></textarea>
                                 @error('description')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -79,7 +78,7 @@
                                 <input
                                     type="checkbox"
                                     class="@error('is_private') is-invalid @enderror"
-                                    name="is_private" {{ $project->is_private ? 'checked' : '' }}
+                                    name="is_private" checked
                                     id="is_private"
                                     value="1"
                                     data-bootstrap-switch
@@ -153,3 +152,5 @@
 
     </script>
 @endpush
+
+
