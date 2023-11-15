@@ -70,6 +70,12 @@
 
                                 <td class="project-actions text-right">
 
+                                    <a href="{{route("admin.projects.edit" , $project)}}" class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit">
+                                        </i>
+                                        @lang('all.edit')
+                                    </a>
+
                                     @if ($delete_dialog)
                                         <button wire:click="deleteId({{ $project->id }})"
                                                 data-target="#delete-modal" data-toggle="modal"
