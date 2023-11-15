@@ -45,6 +45,27 @@ class ProjectController extends Controller
         return redirect()->route('admin.projects.index');
     }
 
+ function edit(Project $project){
+        return view("projects.edit" , compact("project"));
+    }
+
+    public function update(UpdateProjectRequest $request , Project $project){
+
+        $data = $request->validated();
+
+        if (isset($data['image'])){
+            $data['image'] = upload_image($data['image']);
+        }
+
+        $data['slug'] = \Str::slug($data["name"]);
+
+        $project->update($data);
+
+        $this->success();
+
+        return redirect()->route('admin.projects.index');
+    }
+
     /**
      * Get data as json for api
      * @return AnonymousResourceCollection
