@@ -3,7 +3,7 @@
 
 
   //All Info API
-  fetch("https://alalfy.com/api/info")
+  fetch("https://portfolio.test/api/info")
   .then((response) => response.json())
   .then((data) => {
     // Hero Name
@@ -22,12 +22,15 @@
         backDelay: 2000
       });
     }
+
+    console.log(data)
     /* About Me */
     document.getElementById('about_name').textContent = data.name;
     document.getElementById('about_profile').textContent = data.job;
     document.getElementById('about_mail').textContent = data.email;
     document.getElementById('about_phone').textContent = '+2 ' + data.phone;
     document.getElementById('about-details').textContent = data.about_details;
+    document.getElementById('about_avatar').src = 'https://portfolio.test/' + (data.avatar ?? 'assets/img/placeholder.jpg');
 
 
 
@@ -65,7 +68,7 @@
 
   var skill_no = 0
   var skill_sec = $('#skills');
-  fetch("https://alalfy.com/api/skills")
+  fetch("https://portfolio.test/api/skills")
   .then((response) => response.json())
   .then((a) => {
     a.data.forEach(skill => {
@@ -81,7 +84,7 @@
    * Get Projects data
    */
 
-  fetch("https://alalfy.com/api/projects")
+  fetch("https://portfolio.test/api/projects")
   .then((response) => response.json())
   .then((data) => handleProjectsData(data))
   .catch(error => console.log(error));
@@ -127,7 +130,7 @@
     $('.sent-message').removeClass('d-block');
     $('.loading').addClass('d-block');
     try{
-        let result = await axios.post('https://alalfy.com/api/contacts', document.querySelector("#contact-form") , {
+        let result = await axios.post('https://portfolio.test/api/contacts', document.querySelector("#contact-form") , {
             headers: {
                 'Content-Type': 'application/json'
             }
