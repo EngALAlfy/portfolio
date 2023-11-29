@@ -24,7 +24,7 @@ class StoreServiceRequest extends FormRequest
     public function rules()
     {
         return [
-            "name" => "required|unique:service,name|min:2|max:150|string",
+            "name" => "required|unique:services,name|min:2|max:150|string",
             "image" => "required|max:500|image",
             "description" => "nullable",
         ];
