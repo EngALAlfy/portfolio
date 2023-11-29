@@ -37,9 +37,6 @@
                                 @lang('all.name')
                             </th>
                             <th style="width: 25%">
-                                @lang('all.url')
-                            </th>
-                            <th style="width: 25%">
                                 @lang('all.photo')
                             </th>
                             <th style="width: 20%">
