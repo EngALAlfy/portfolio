@@ -64,7 +64,7 @@
                                     </button>
 
                                     @if ($delete_dialog)
-                                        <button wire:click="deleteId('{{ $info->key }}')"
+                                        <button wire:click="deleteId({{ $info->id }})"
                                                 data-target="#delete-modal" data-toggle="modal"
                                                 class="btn btn-danger btn-sm">
                                             <i class="fas fa-trash">

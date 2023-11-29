@@ -12,7 +12,6 @@ class EditInfo extends Component
     use Funcs;
     use WithFileUploads;
 
-
     public $key;
     public $value;
 
@@ -31,7 +30,7 @@ class EditInfo extends Component
 
         $data = $this->validate();
 
-        Info::find($this->key)->update($data);
+        Info::where("key" ,$this->key)->update($data);
 
         $this->success();
 

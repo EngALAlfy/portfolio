@@ -10,8 +10,6 @@ class Info extends Model implements Viewable
 {
     use InteractsWithViews;
 
-    protected $primaryKey = 'key';
-
     protected $table = "infos";
     protected $fillable = [
         'key',
