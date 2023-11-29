@@ -48,7 +48,7 @@
 
         <div class="col-6 col-sm-3 col-md-3">
             <div class="info-box">
-                <span class="info-box-icon bg-olive elevation-1"><i class="fa fa-th-list"
+                <span class="info-box-icon bg-olive elevation-1"><i class="fa fa-eye"
                         ></i></span>
 
                 <div class="info-box-content">
