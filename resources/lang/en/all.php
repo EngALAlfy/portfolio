@@ -114,15 +114,18 @@ return [
     "page" => "Page",
     "project" => "Project",
     "skill" => "Skill",
+    "service" => "Service",
 
     "pages" => "Pages",
     "projects" => "Projects",
     "skills" => "Skills",
+    "services" => "Services",
 
     "projects_count" => "Projects count",
     "pages_count" => "Pages count",
     "skills_count" => "Skills count",
     "contacts_count" => "Contacts count",
+    "services_count" => "Services count",
 
     "photo_allow_mimes" => "Photo allow mimes jpg , png",
     "photo_allow_size" => "Photo allow size 300 KB",

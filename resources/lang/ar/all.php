@@ -111,15 +111,18 @@ return [
     "page" => "صفحة",
     "project" => "مشروع",
     "skill" => "مهارة",
+    "service" => "خدمة",
 
     "pages" => "الصفحات",
     "projects" => "المشاريع",
     "skills" => "المهارات",
+    "services" => "الخدمات",
 
-    "projects_count" => "عدد الصفحات",
-    "skills_count" => "عدد الصفحات",
-    "contacts_count" => "عدد الصفحات",
+    "projects_count" => "عدد المشروعات",
+    "skills_count" => "عدد المهارات",
+    "contacts_count" => "عدد رسائل التواصل",
     "pages_count" => "عدد الصفحات",
+    "services_count" => "عدد الخدمات",
 
     "photo_allow_mimes" => "الامتداد المسموح jpg , png",
     "photo_allow_size" => "الحجم المسموح 300 كيلو بايت",
