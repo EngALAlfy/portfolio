@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Contact;
 use App\Models\Info;
 use App\Models\Project;
+use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Skill;
 
@@ -17,6 +18,7 @@ class HomeController extends Controller
         $projects_count = Project::count();
         $skills_count = Skill::count();
         $contacts_count = Contact::count();
+        $services_count = Service::count();
         return view('home.index' , compact('skills_count','contacts_count' , 'info_count' , 'skills_count' , 'projects_count'));
     }
 
