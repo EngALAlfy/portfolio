@@ -41,7 +41,7 @@ class SettingSeeder extends Seeder
             ],
             [
                 'key' => 'theme',
-                'value' => 'portfolio_theme_1',
+                'value' => 't1',
             ],
         ];
 
