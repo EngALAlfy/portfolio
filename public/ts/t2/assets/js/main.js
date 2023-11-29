@@ -58,7 +58,6 @@
                 event.preventDefault()
                 navigator.clipboard.writeText(data.discord);
                 toast("Discord User Name Copied", 'fade', 'bottom-left', 'Copied!', 'success', '#3c763d', 'white', true);
-
             });
 
             $("#copyright").html(data.copyright);
