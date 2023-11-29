@@ -19,7 +19,7 @@ class HomeController extends Controller
         $skills_count = Skill::count();
         $contacts_count = Contact::count();
         $services_count = Service::count();
-        return view('home.index' , compact('skills_count','contacts_count' , 'info_count' , 'skills_count' , 'projects_count'));
+        return view('home.index' , compact('skills_count', 'services_count','contacts_count' , 'info_count' , 'skills_count' , 'projects_count'));
     }
 
     public function front(){
