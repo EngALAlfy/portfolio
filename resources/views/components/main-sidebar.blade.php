@@ -72,6 +72,18 @@
                 </li>
 
                 <li class="nav-item">
+                    <a href="{{ route('admin.services.index') }}" @class([
+                        'nav-link',
+                        'active' => Route::currentRouteName() == 'admin.services.index',
+                    ])>
+                        <i class="nav-icon fa fa-list-alt"></i>
+                        <p class="text">@lang('all.services')
+                            <span class="right badge badge-warning">{{ $services_count }}</span>
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
                     <a href="{{ route('admin.pages.index') }}" @class([
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.pages.index',

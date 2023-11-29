@@ -13,6 +13,7 @@ use App\Http\Controllers\PriceController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\StateController;
@@ -119,6 +120,7 @@ Route::group(
             Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');
 
             // resources
+            Route::resource('services', ServiceController::class);
             Route::resource('projects', ProjectController::class);
             Route::resource('info', InfoController::class)->only(['index']);
             Route::resource('skills', SkillController::class)->only(['index']);
