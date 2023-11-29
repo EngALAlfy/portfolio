@@ -167,8 +167,8 @@ return [
     "site_icon" => "ايقونه الموقع",
     "site_name" => "اسم الموقع",
     "last_week_views" => "مشاهدات اخر اسبوع",
-    "today_views_count" => "مشاهدات امس",
-    "all_views_count" => "جميع المشاهدات",
+    "today_views" => "مشاهدات امس",
+    "all_views" => "جميع المشاهدات",
 
     "" => "",
 

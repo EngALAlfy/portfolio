@@ -172,7 +172,7 @@ return [
     "site_icon" => "Site Icon",
     "site_name" => "Site Name",
     "last_week_views" => "Last week views",
-    "today_views_count" => "Today views",
-    "all_views_count" => "All views",
+    "today_views" => "Today views",
+    "all_views" => "All views",
     "" => "",
 ];
