@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use CyrildeWit\EloquentViewable\Contracts\Viewable;
+use CyrildeWit\EloquentViewable\InteractsWithViews;
 use Illuminate\Database\Eloquent\Model;
 
-class Info extends Model
+class Info extends Model implements Viewable
 {
+    use InteractsWithViews;
+
     protected $primaryKey = 'key';
 
     protected $table = "infos";

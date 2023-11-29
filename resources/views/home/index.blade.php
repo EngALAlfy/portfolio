@@ -16,15 +16,29 @@
 @section('content')
 <div class="container-fluid">
     <div class="row">
-        <div class="col-6 col-sm-3 col-md-3">
+        <div class="col-6 col-sm-5 col-md-5">
             <div class="info-box">
-                <span class="info-box-icon bg-info elevation-1"><i class="fa fa-th-list"
-                        ></i></span>
+                <span class="info-box-icon bg-info elevation-1"><i class="fa fa-eye"></i></span>
 
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang("all.projects_count")</span>
+                    <span class="info-box-text">@lang("all.all_views")</span>
                     <span class="info-box-number">
-                        {{ $projects_count }}
+                        {{ $all_views_count }}
+                    </span>
+                </div>
+                <!-- /.info-box-content -->
+            </div>
+            <!-- /.info-box -->
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-4">
+            <div class="info-box">
+                <span class="info-box-icon bg-primary elevation-1"><i class="fa fa-eye"></i></span>
+
+                <div class="info-box-content">
+                    <span class="info-box-text">@lang("all.today_views")</span>
+                    <span class="info-box-number">
+                        {{ $today_views_count }}
                     </span>
                 </div>
                 <!-- /.info-box-content -->
@@ -34,13 +48,13 @@
 
         <div class="col-6 col-sm-3 col-md-3">
             <div class="info-box">
-                <span class="info-box-icon bg-info elevation-1"><i class="fa fa-th-list"
+                <span class="info-box-icon bg-olive elevation-1"><i class="fa fa-th-list"
                         ></i></span>
 
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang("all.projects_count")</span>
+                    <span class="info-box-text">@lang("all.last_week_views")</span>
                     <span class="info-box-number">
-                        {{ $projects_count }}
+                        {{ $last_week_views_count }}
                     </span>
                 </div>
                 <!-- /.info-box-content -->
@@ -48,7 +62,7 @@
             <!-- /.info-box -->
         </div>
 
-        <div class="col-6 col-sm-3 col-md-3">
+        <div class="col-6 col-sm-4 col-md-4">
             <div class="info-box">
                 <span class="info-box-icon bg-info elevation-1"><i class="fa fa-th-list"
                         ></i></span>
