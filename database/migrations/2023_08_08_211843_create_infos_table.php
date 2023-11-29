@@ -15,7 +15,7 @@ class CreateInfosTable extends Migration
     {
         Schema::create('infos', function (Blueprint $table) {
             $table->id();
-            $table->string('key')->index()->primary()->unique();
+            $table->string('key')->index()->unique();
             $table->text('value');
             $table->timestamps();
         });
