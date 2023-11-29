@@ -62,7 +62,7 @@
             <!-- /.info-box -->
         </div>
 
-        <div class="col-6 col-sm-4 col-md-4">
+        <div class="col-6 col-sm-3 col-md-3">
             <div class="info-box">
                 <span class="info-box-icon bg-info elevation-1"><i class="fa fa-th-list"
                         ></i></span>
@@ -78,7 +78,7 @@
             <!-- /.info-box -->
         </div>
 
-        <div class="col-6 col-sm-4 col-md-4">
+        <div class="col-6 col-sm-3 col-md-3">
             <div class="info-box mb-3">
                 <span class="info-box-icon bg-success elevation-1"><i class="fa fa-list"
                     ></i></span>
@@ -92,7 +92,7 @@
             <!-- /.info-box -->
         </div>
 
-        <div class="col-6 col-sm-4 col-md-4">
+        <div class="col-6 col-sm-3 col-md-3">
             <div class="info-box mb-3">
                 <span class="info-box-icon bg-warning elevation-1"><i class="fa fa-box-open"
                     ></i></span>
@@ -106,7 +106,7 @@
             <!-- /.info-box -->
         </div>
 
-        <div class="col-6 col-sm-4 col-md-4">
+        <div class="col-6 col-sm-3 col-md-3">
             <div class="info-box mb-3">
                 <span class="info-box-icon bg-danger elevation-1"><i class="fa fa-list-alt"
                     ></i></span>
