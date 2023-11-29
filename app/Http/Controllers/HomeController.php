@@ -8,6 +8,7 @@ use App\Models\Project;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Skill;
+use CyrildeWit\EloquentViewable\Support\Period;
 
 class HomeController extends Controller
 {
@@ -20,14 +21,28 @@ class HomeController extends Controller
         $contacts_count = Contact::count();
         $services_count = Service::count();
 
-        $all_views_count = Info::query()->oldest()->first();
-        $today_views_count = Info::query()->oldest()->first();
-        $last_week_views_count = Info::query()->oldest()->first();
+        $last_info = Info::query()->oldest()->first();
 
-        return view('home.index' , compact('skills_count', 'services_count','contacts_count' , 'info_count' , 'skills_count' , 'projects_count'));
+        $all_views_count = views($last_info)->count();
+        $today_views_count = views($last_info)->period(Period::pastDays(1))->count();
+        $last_week_views_count = views($last_info)->period(Period::pastWeeks(1))->count();
+
+        return view('home.index' , compact(
+            'skills_count',
+            'services_count',
+            'contacts_count',
+            'info_count' ,
+            'skills_count',
+            'all_views_count',
+            'today_views_count',
+            'last_week_views_count',
+            'projects_count'));
     }
 
     public function front(){
+        $last_info = Info::query()->oldest()->first();
+        views($last_info)->record();
+
         $theme = optional(Setting::find("theme"))->value ?? "t1";
         return redirect("/ts/$theme");
     }
