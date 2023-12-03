@@ -1,11 +1,11 @@
 @extends('layout.panel')
 
 @section('title')
-    @lang('all.edit') @lang('all.page') : {{$page->name}}
+    @lang('all.edit') @lang('all.page') : {{$page->title}}
 @endsection
 
 @section('page_title')
-    @lang('all.edit') @lang('all.page') : {{$page->name}}
+    @lang('all.edit') @lang('all.page') : {{$page->title}}
 @endsection
 
 @push('breadcrumb')
@@ -53,9 +53,7 @@
                             <div class="form-group">
                                 <label for="content">@lang('all.content')</label>
                                 <textarea id="content" name="content" class="@error('content') is-invalid @enderror"
-                                          placeholder="@lang('all.content')">
-                                {!! $page->content !!}
-                                </textarea>
+                                          placeholder="@lang('all.content')">{!! $page->content !!}</textarea>
                                 @error('content')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -91,8 +89,10 @@
         $(function () {
             $('#content').summernote({
                 placeholder: "@lang('all.content')...",
-                lang: 'ar-AR',
-                direction: 'rtl',
+                @if (\Mcamara\LaravelLocalization\Facades\LaravelLocalization::getCurrentLocaleDirection() == 'rtl')
+                    lang: 'ar-AR',
+                    direction: 'rtl',
+                @endif
                 height: 300,
             });
         })
