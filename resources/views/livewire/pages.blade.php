@@ -14,7 +14,7 @@
 
             <div class="d-flex card-tools">
                 <a href="{{ route('admin.pages.create') }}"
-                    class="btn btn-success"><i class="fa fa-plus mr-2"></i> @lang('all.add')
+                   class="btn btn-success"><i class="fa fa-plus mr-2"></i> @lang('all.add')
                 </a>
 
             </div>
@@ -26,21 +26,17 @@
                 </div>
             @else
                 <div class="table-responsive">
-
-                    <table class="table table-striped projects">
+                    <table class="table table-striped projects ">
                         <thead>
                         <tr>
 
-                            <th style="width: 10%">
-                                #
+                            <th style="width: 30%">
+                                @lang('all.title')
                             </th>
                             <th style="width: 30%">
-                                @lang('all.name')
+                                @lang('all.slug')
                             </th>
-                            <th style="width: 30%">
-                                @lang('all.url')
-                            </th>
-                            <th style="width: 30%">
+                            <th style="width: 40%">
                                 @lang('all.actions')
                             </th>
                         </tr>
@@ -49,27 +45,28 @@
                         @foreach ($pages as $page)
                             <tr>
                                 <td>
-                                    #{{ $page->id }}
-                                </td>
-
-                                <td>
-                                    <a href="{{ route('pages.show', $page) }}">
+                                    <a href="{{ route('admin.pages.show', $page) }}">
                                         {{ $page->title }}
                                     </a>
                                 </td>
 
                                 <td>
-                                    <a href="{{ route('pages.show', $page) }}">
-                                        {{ $page->slug }}
-                                    </a>
+                                    {{ $page->slug }}
                                 </td>
 
                                 <td class="project-actions text-right">
 
+                                    <a href="{{route('admin.pages.edit' , $page)}}"
+                                       class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit">
+                                        </i>
+                                        @lang('all.edit')
+                                    </a>
+
                                     @if ($delete_dialog)
                                         <button wire:click="deleteId({{ $page->id }})"
                                                 data-target="#delete-modal" data-toggle="modal"
-                                            class="btn btn-danger btn-sm">
+                                                class="btn btn-danger btn-sm">
                                             <i class="fas fa-trash">
                                             </i>
                                             @lang('all.delete')
@@ -83,7 +80,7 @@
                                             </button>
                                         @else
                                             <button wire:click="deleteId({{ $page->id }})"
-                                                class="btn btn-danger btn-sm">
+                                                    class="btn btn-danger btn-sm">
                                                 <i class="fas fa-trash">
                                                 </i>
                                                 @lang('all.delete')
@@ -96,7 +93,6 @@
                         </tbody>
                     </table>
                 </div>
-
             @endif
         </div>
         <!-- /.card-body -->

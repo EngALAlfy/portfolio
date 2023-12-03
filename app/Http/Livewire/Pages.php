@@ -12,19 +12,15 @@ class Pages extends Component
     use Funcs;
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
-
     public $perPage = 50;
     public $orderBy = 'created_at';
-    public $order = 'desc';
+    public $order = 'asc';
     public $search = '';
-
     public $deleteId;
-
-    // settings
     public $delete_dialog;
 
-
+    // settings
+    protected $paginationTheme = 'bootstrap';
     protected $listeners = ['page_stored'];
 
     protected $queryString = [
@@ -33,7 +29,6 @@ class Pages extends Component
         'order' => ['except' => ''],
         'orderBy' => ['except' => ''],
     ];
-
 
 
     public function page_stored()
