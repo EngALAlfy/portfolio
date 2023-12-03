@@ -23,9 +23,9 @@ class HomeController extends Controller
 
         $last_info = Info::query()->oldest()->first();
 
-        $all_views_count = views($last_info)->count();
-        $today_views_count = views($last_info)->period(Period::pastDays(1))->count();
-        $last_week_views_count = views($last_info)->period(Period::pastWeeks(1))->count();
+        $all_views_count = views($last_info)->unique()->count();
+        $today_views_count = views($last_info)->period(Period::pastDays(1))->unique()->count();
+        $last_week_views_count = views($last_info)->period(Period::pastWeeks(1))->unique()->count();
 
         return view('home.index' , compact(
             'skills_count',
