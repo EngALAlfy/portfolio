@@ -90,9 +90,6 @@ Route::group(
         Route::resource('backup', BackupController::class)->except(['edit', 'update', 'store']);
         Route::get('/backup/restore/{name}', [BackupController::class, 'restore'])->name('backup.restore');
 
-
-        Route::get("/pages/{page}/plain", [PageController::class, "show"])->name('pages.show');
-
         Route::view('login', 'auth.login-v2')->name('login')->middleware('guest');
         Route::post('login', [AuthController::class, 'login'])->name('login')->middleware('guest');
         Route::get('demo-login', [AuthController::class, 'demoLogin'])->name('demoLogin')->middleware('guest');
