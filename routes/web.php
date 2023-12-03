@@ -73,8 +73,6 @@ Route::as("deployment.")->group(function () {
     })->name("clear-cache");
 });
 
-Route::get('/pages/{page:slug}/plain', [PageController::class , 'plain'])->name('pages.plain');
-
 Route::group(
     [
         'prefix' => LaravelLocalization::setLocale(),
@@ -89,6 +87,8 @@ Route::group(
     function () {
         Route::resource('backup', BackupController::class)->except(['edit', 'update', 'store']);
         Route::get('/backup/restore/{name}', [BackupController::class, 'restore'])->name('backup.restore');
+
+        Route::get('/pages/{page:slug}/plain', [PageController::class , 'plain'])->name('pages.plain');
 
         Route::view('login', 'auth.login-v2')->name('login')->middleware('guest');
         Route::post('login', [AuthController::class, 'login'])->name('login')->middleware('guest');
