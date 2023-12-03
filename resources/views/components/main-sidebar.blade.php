@@ -76,7 +76,7 @@
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.services.index',
                     ])>
-                        <i class="nav-icon fa fa-bell"></i>
+                        <i class="nav-icon fa fa-server"></i>
                         <p class="text">@lang('all.services')
                             <span class="right badge badge-warning">{{ $services_count }}</span>
                         </p>
