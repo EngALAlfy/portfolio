@@ -41,7 +41,7 @@
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.info.index',
                     ])>
-                        <i class="nav-icon fa fa-list-alt"></i>
+                        <i class="nav-icon fa fa-info-circle"></i>
                         <p>@lang('all.info')
                         </p>
                     </a>
@@ -52,7 +52,7 @@
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.projects.index',
                     ])>
-                        <i class="nav-icon fa fa-list-alt"></i>
+                        <i class="nav-icon fa fa-briefcase"></i>
                         <p>@lang('all.projects')
                             <span class="right badge badge-danger">{{ $projects_count }}</span>
                         </p>
@@ -64,7 +64,7 @@
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.skills.index',
                     ])>
-                        <i class="nav-icon fa fa-list"></i>
+                        <i class="nav-icon fa fa-dumbbell"></i>
                         <p class="text">@lang('all.skills')
                             <span class="right badge badge-success">{{ $skills_count }}</span>
                         </p>
@@ -76,7 +76,7 @@
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.services.index',
                     ])>
-                        <i class="nav-icon fa fa-list-alt"></i>
+                        <i class="nav-icon fa fa-bell-concierge"></i>
                         <p class="text">@lang('all.services')
                             <span class="right badge badge-warning">{{ $services_count }}</span>
                         </p>
