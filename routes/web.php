@@ -73,7 +73,7 @@ Route::as("deployment.")->group(function () {
     })->name("clear-cache");
 });
 
-Route::get('/pages/{page}/plain', [PageController::class , 'plain'])->name('pages.plain');
+Route::get('/pages/{page:slug}/plain', [PageController::class , 'plain'])->name('pages.plain');
 
 Route::group(
     [

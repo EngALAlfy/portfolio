@@ -24,7 +24,6 @@ class PageController extends Controller
 
     public function plain(Page $page)
     {
-        //
         return view('pages.plain', compact('page'));
     }
 
