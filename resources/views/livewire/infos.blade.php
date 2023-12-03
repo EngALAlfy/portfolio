@@ -56,7 +56,7 @@
 
                                 <td class="project-actions text-right">
 
-                                    <button wire:click="edit('{{ $info->key }}')"
+                                    <button wire:click="edit({{ $info->id }})"
                                             class="btn btn-warning btn-sm">
                                         <i class="fas fa-edit">
                                         </i>

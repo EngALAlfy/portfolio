@@ -46,9 +46,9 @@ class Infos extends Component
         ]);
     }
 
-    function edit($key)
+    function edit($id)
     {
-        $this->emit("info_edit" , $key);
+        $this->emit("info_edit" , $id);
     }
 
     function deleteId($id)
