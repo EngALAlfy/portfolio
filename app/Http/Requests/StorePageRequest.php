@@ -24,7 +24,8 @@ class StorePageRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|unique:pages,name|max:50|min:2',
+            'title' => 'required|unique:pages,title|max:50|min:2',
+            'slug' => 'required|unique:pages,slug|max:50|min:2',
             'content' => 'required|min:100',
         ];
     }

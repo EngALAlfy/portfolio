@@ -18,6 +18,9 @@
 
 @section('content')
     <div class="container-fluid">
+
+        @include('includes.status')
+
         <div class="row">
             <div class="col-12">
 
@@ -29,21 +32,33 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="form-group">
-                                <label for="name">@lang('all.name')</label>
-                                <input value="{{ old('name') }}" name="name" class="form-control @error('name') is-invalid @enderror"
-                                    placeholder="@lang('all.name')">
-                                @error('name')
-                                    <span class="invalid-feedback">{{ $message }}</span>
+                                <label for="title">@lang('all.title')</label>
+                                <input value="{{ old('title') }}" name="title"
+                                       class="form-control @error('title') is-invalid @enderror"
+                                       placeholder="@lang('all.title')">
+                                @error('title')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label for="slug">@lang('all.slug')</label>
+                                <input value="{{ old('slug') }}" name="slug"
+                                       class="form-control @error('slug') is-invalid @enderror"
+                                       placeholder="@lang('all.slug')">
+                                @error('slug')
+                                <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="content">@lang('all.content')</label>
-                                <textarea id="content" name="content" class="@error('content') is-invalid @enderror" placeholder="@lang('all.content')">
+                                <textarea id="content" name="content" class="@error('content') is-invalid @enderror"
+                                          placeholder="@lang('all.content')">
                                 {!! old('content') !!}
                                 </textarea>
                                 @error('content')
-                                    <span class="invalid-feedback">{{ $message }}</span>
+                                <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
@@ -74,12 +89,12 @@
         <script src="{{ asset('assets/adminLTE/plugins/summernote/lang/summernote-ar-AR.js') }}"></script>
     @endif
     <script>
-        $(function() {
+        $(function () {
             $('#content').summernote({
-                placeholder:"@lang('all.content')...",
+                placeholder: "@lang('all.content')...",
                 lang: 'ar-AR',
-                direction:'rtl',
-                height:300,
+                direction: 'rtl',
+                height: 300,
             });
         })
     </script>
