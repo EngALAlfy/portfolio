@@ -78,14 +78,14 @@
                                             @lang('all.delete')
                                         </button>
                                     @else
-                                        @if ($deleteId == $info->key)
+                                        @if ($deleteId == $info->id)
                                             <button wire:click="delete" class="btn btn-warning btn-sm">
                                                 <i class="fas fa-check">
                                                 </i>
                                                 @lang('all.are_you_sure')
                                             </button>
                                         @else
-                                            <button wire:click="deleteId('{{ $info->key }}')"
+                                            <button wire:click="deleteId({{ $info->id }})"
                                                     class="btn btn-danger btn-sm">
                                                 <i class="fas fa-trash">
                                                 </i>
