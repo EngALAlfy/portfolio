@@ -28,13 +28,16 @@
                     <table class="table table-striped infos">
                         <thead>
                         <tr>
+                            <th style="width: 10%">
+                                #
+                            </th>
                             <th style="width: 30%">
                                 @lang('all.name')
                             </th>
                             <th style="width: 40%">
                                 @lang('all.desc')
                             </th>
-                            <th style="width: 30%">
+                            <th style="width: 20%">
                                 @lang('all.actions')
                             </th>
                         </tr>
@@ -42,6 +45,9 @@
                         <tbody>
                         @foreach ($infos as $index => $info)
                             <tr>
+                                <td>
+                                    {{ $info->id }}
+                                </td>
                                 <td>
                                     {{ $info->key }}
                                 </td>
