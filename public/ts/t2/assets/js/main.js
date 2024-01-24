@@ -28,6 +28,7 @@
             }
             /* About Me */
             document.getElementById('about_name').textContent = data.name;
+            document.getElementById('profile_1_img').src = data.profile_1;
             document.getElementById('about_profile').textContent = data.job;
             document.getElementById('about_mail').textContent = data.email;
             document.getElementById('about_phone').textContent = '+2 ' + data.phone;
