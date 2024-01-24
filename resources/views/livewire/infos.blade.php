@@ -49,7 +49,7 @@
                                     {{ $info->id }}
                                 </td>
                                 <td>
-                                    {{ $info->key }}
+                                    <div class="badge badge-info">{{ $info->key }}</div>
                                 </td>
 
                                 <td>
