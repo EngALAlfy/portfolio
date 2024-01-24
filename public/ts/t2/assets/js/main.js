@@ -54,6 +54,7 @@
             document.getElementById('contact-address').textContent = data.address;
             document.getElementById('facebook-link').href = data.facebook;
             document.getElementById('linkedin-link').href = data.linkedin;
+            document.getElementById('cv-link').href = data.cv;
             document.getElementById('github-link').href = data.github;
 
             document.getElementById('discord-link').addEventListener("click", function (event) {
