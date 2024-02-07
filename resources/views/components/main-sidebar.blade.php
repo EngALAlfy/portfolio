@@ -64,7 +64,7 @@
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.skills.index',
                     ])>
-                        <i class="nav-icon fa fa-dumbbell"></i>
+                        <i class="nav-icon fas fa-dumbbell"></i>
                         <p class="text">@lang('all.skills')
                             <span class="right badge badge-success">{{ $skills_count }}</span>
                         </p>
@@ -101,7 +101,7 @@
                         'nav-link',
                         'active' => Route::currentRouteName() == 'admin.contacts.index',
                     ])>
-                        <i class="nav-icon fa fa-sms"></i>
+                        <i class="nav-icon fas fa-sms"></i>
                         <p class="text">@lang('all.contacts')
                             <span class="right badge badge-danger">{{ $contacts_count }}</span>
                         </p>

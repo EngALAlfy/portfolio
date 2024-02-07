@@ -80,7 +80,7 @@
 
         <div class="col-6 col-sm-3 col-md-3">
             <div class="info-box mb-3">
-                <span class="info-box-icon bg-success elevation-1"><i class="fa fa-list"
+                <span class="info-box-icon bg-success elevation-1"><i class="fas fa-dumbbell"
                     ></i></span>
 
                 <div class="info-box-content">
