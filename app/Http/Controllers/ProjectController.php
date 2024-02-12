@@ -76,7 +76,7 @@ class ProjectController extends Controller
      */
     public function ajax()
     {
-        $projects = Project::latest()->get();
+        $projects = Project::oldest("order")->get();
         return ProjectResource::collection($projects);
     }
 

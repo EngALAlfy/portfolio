@@ -13,6 +13,7 @@ class Project extends Model
         "name",
         "slug",
         "image",
+        "order",
         "description",
         "is_private",
         "github_url",

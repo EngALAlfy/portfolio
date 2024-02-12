@@ -27,7 +27,8 @@ class UpdateProjectRequest extends FormRequest
             "name" => "required|unique:projects,name,".$this->project->id.",id|min:2|max:150|string",
             "image" => "nullable|max:500|image",
             "description" => "required",
-            "is_private" => "sometimes",
+            "order" => "required",
+            "is_private" => "required",
             "github_url" => "required|url|active_url",
             "demo_url" => "required|url|active_url",
         ];

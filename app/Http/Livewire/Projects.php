@@ -16,8 +16,8 @@ class Projects extends Component
     protected $paginationTheme = 'bootstrap';
 
     public $perPage = 50;
-    public $orderBy = 'created_at';
-    public $order = 'desc';
+    public $orderBy = 'order';
+    public $order = 'asc';
     public $search = '';
 
     public $deleteId;

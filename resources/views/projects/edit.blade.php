@@ -75,7 +75,11 @@
                                 @enderror
                             </div>
 
-                            <div class="form-group text-center">
+                            <div class="row">
+                            <div class="form-group  align-items-center col-6">
+                                <label for="is_private">@lang('all.source_type')</label>
+                                <br>
+                                <input type="hidden" name="is_private" value="0">
                                 <input
                                     type="checkbox"
                                     class="@error('is_private') is-invalid @enderror"
@@ -84,6 +88,8 @@
                                     value="1"
                                     data-bootstrap-switch
                                     data-size="large"
+                                    data-toggle='toggle'
+                                    data-style='ios'
                                     data-on-text="@lang("all.private")"
                                     data-off-text="@lang("all.public")"
                                     data-off-color="danger" data-on-color="success">
@@ -92,6 +98,17 @@
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
                             </div>
+
+                            <div class="form-group col-6">
+                                <label for="order">@lang('all.order')</label>
+                                <input id="order" type="number" name="order"
+                                       class="form-control @error('order') is-invalid @enderror"
+                                       placeholder="@lang('all.order')" value="{{$project->order}}">
+                                @error('order')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
 
                         </div>
 
@@ -138,11 +155,7 @@
 
             var simplemde = new SimpleMDE({
                 element: $("#description")[0],
-                autosave: {
-                    enabled: true,
-                    uniqueId: "project_readme",
-                    delay: 1000,
-                },
+                autosave: false,
                 placeholder:"Enter Markdown Readme",
                 hideIcons:[
                     'side-by-side'

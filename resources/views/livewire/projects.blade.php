@@ -36,13 +36,13 @@
                             <th style="width: 25%">
                                 @lang('all.name')
                             </th>
-                            <th style="width: 25%">
-                                @lang('all.url')
+                            <th style="width: 15%">
+                                @lang('all.order')
                             </th>
-                            <th style="width: 25%">
+                            <th style="width: 30%">
                                 @lang('all.photo')
                             </th>
-                            <th style="width: 20%">
+                            <th style="width: 25%">
                                 @lang('all.actions')
                             </th>
                         </tr>
@@ -57,18 +57,19 @@
                                 <td>
                                         {{ $project->name }}
                                 </td>
-
                                 <td>
-                                    <a href="{{route("admin.projects.show" , $project)}}">
-                                        {{ $project->slug }}
-                                    </a>
+                                    <span class="badge badge-primary">{{ $project->order }}</span>
                                 </td>
-
                                 <td>
                                     {!! $project->imageHtml !!}
                                 </td>
 
                                 <td class="project-actions text-right">
+                                    <a href="{{route("admin.projects.show" , $project)}}" class="btn btn-info btn-sm">
+                                        <i class="fas fa-eye">
+                                        </i>
+                                        @lang('all.view')
+                                    </a>
 
                                     <a href="{{route("admin.projects.edit" , $project)}}" class="btn btn-warning btn-sm">
                                         <i class="fas fa-edit">

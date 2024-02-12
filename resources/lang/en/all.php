@@ -15,6 +15,8 @@ return [
     "details" => "Details",
     "deleteAll" => "Delete All",
     "add" => "Add",
+    "order" => "Order",
+    "source_type" => "Source code type",
     "name" => "Name",
     "price_with_currency" => ":price L.E",
     "delete" => "Delete",

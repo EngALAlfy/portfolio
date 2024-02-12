@@ -13,6 +13,8 @@ return [
     "users" => "المستخدمين",
     "home" => "الرئيسية",
     "add" => "اضافة",
+    "order" => "الترتيب",
+    "source_type" => "نوع كود المصدر",
     "details" => "تفاصيل",
     "name" => "الاسم",
     "price_with_currency" => ":price ج.م",
