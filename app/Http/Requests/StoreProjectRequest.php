@@ -26,7 +26,7 @@ class StoreProjectRequest extends FormRequest
         return [
             "name" => "required|unique:projects,name|min:2|max:150|string",
             "image" => "required|max:500|image",
-            "description" => "required",
+            "description" => "nullable",
             "order" => "required",
             "is_private" => "required",
             "github_url" => "required|url|active_url",
