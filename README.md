@@ -1,7 +1,7 @@
 # Portfolio
 
 > [!NOTE]
-> This is an older personal project, shared publicly as-is and free for anyone to use or learn from. It is no longer updated or maintained, and it does not reflect my current skills or the standard of my professional work, so please do not use it to evaluate me.
+> This is an older project, shared publicly as-is and free for anyone to use or learn from. It is no longer updated or maintained, and it does not reflect my current skills or the standard of my professional work, so please do not use it to evaluate me.
 
 A personal portfolio website with an admin panel, built with Laravel. The admin panel manages the projects, skills, services, profile information and pages shown on the public site, and the site also exposes a small JSON API for the same content.
 
